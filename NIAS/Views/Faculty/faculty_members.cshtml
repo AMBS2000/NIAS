@@ -1,0 +1,667 @@
+﻿@{
+    ViewData["Title"] = "الهيئة الإدارية والتدريسية - المعهد الوطني للعلوم الادارية";
+}
+    <style>
+        :root {
+            --primary-green: #1a5d1a;
+            --medium-green: #2e8b2e;
+            --light-green: #4caf50;
+            --accent-green: #e8f5e9;
+            --white: #ffffff;
+            --black: #212121;
+            --dark-gray: #424242;
+            --light-gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--white) 100%);
+            color: var(--black);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .faculty-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+            color: var(--white);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .page-header::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 100%;
+                height: 200%;
+                background: rgba(255, 255, 255, 0.1);
+                transform: rotate(45deg);
+            }
+
+            .page-header h1 {
+                font-size: 42px;
+                margin-bottom: 20px;
+                font-weight: 700;
+                position: relative;
+            }
+
+            .page-header p {
+                font-size: 20px;
+                opacity: 0.9;
+                max-width: 600px;
+                margin: 0 auto;
+                position: relative;
+            }
+
+        .institute-logo {
+            width: 100px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+            .institute-logo img {
+                width: 80%;
+                height: 80%;
+                object-fit: contain;
+            }
+
+        .content-section {
+            padding: 60px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+            .section-title h2 {
+                font-size: 36px;
+                color: var(--primary-green);
+                margin-bottom: 15px;
+                font-weight: 700;
+                display: inline-block;
+            }
+
+                .section-title h2::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -10px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    width: 100px;
+                    height: 4px;
+                    background: var(--medium-green);
+                    border-radius: 2px;
+                }
+
+            .section-title p {
+                color: var(--dark-gray);
+                max-width: 600px;
+                margin: 20px auto 0;
+                font-size: 18px;
+            }
+
+        /* تبويب الإدارة والهيئة التدريسية */
+        .faculty-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--light-gray);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .tab-btn::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                right: 0;
+                width: 0;
+                height: 3px;
+                background-color: var(--primary-green);
+                transition: all 0.3s ease;
+            }
+
+            .tab-btn.active {
+                color: var(--primary-green);
+            }
+
+                .tab-btn.active::after {
+                    width: 100%;
+                }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        /* شبكة عرض أعضاء الهيئة */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--medium-green);
+            position: relative;
+        }
+
+            .team-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .member-img-container {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        }
+
+        .member-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .member-img {
+            transform: scale(1.05);
+        }
+
+        .member-img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        }
+
+        .member-info {
+            padding: 30px;
+        }
+
+            .member-info h3 {
+                color: var(--primary-green);
+                margin-bottom: 10px;
+                font-size: 22px;
+                font-weight: 700;
+            }
+
+        .member-position {
+            color: var(--medium-green);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .member-qualifications {
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .qualification-item {
+            margin-bottom: 8px;
+            padding-right: 15px;
+            position: relative;
+        }
+
+            .qualification-item::before {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 10px;
+                width: 6px;
+                height: 6px;
+                background: var(--medium-green);
+                border-radius: 50%;
+            }
+
+        .member-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .contact-link {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .contact-link:hover {
+                background: var(--primary-green);
+                color: var(--white);
+                transform: translateY(-3px);
+            }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            background: var(--medium-green);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            border: 2px solid var(--medium-green);
+        }
+
+            .back-button:hover {
+                background: transparent;
+                color: var(--medium-green);
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .back-button i {
+                margin-right: 8px;
+            }
+
+        media (max-width: 768px) {
+            .page-header
+
+        {
+            padding: 40px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+        }
+
+        .content-section {
+            padding: 40px 20px;
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        .faculty-tabs {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tab-btn {
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 10px;
+        }
+
+        .member-img-container {
+            height: 250px;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .page-header h1
+
+        {
+            font-size: 28px;
+        }
+
+        .member-info h3 {
+            font-size: 20px;
+        }
+
+        .member-img-container {
+            height: 220px;
+        }
+
+        }
+    </style>
+
+    <div class="faculty-container">
+        <!-- رأس الصفحة -->
+        <div class="page-header">
+            <div class="institute-logo">
+                <!-- يمكن استبدال هذا بالشعار الفعلي -->
+                <i class="fas fa-graduation-cap" style="color: var(--primary-green); font-size: 40px;"></i>
+            </div>
+            <h1>الهيئة الإدارية والتدريسية</h1>
+            <p>نخبة من الخبراء والأكاديميين لتقديم أفضل تجربة تعليمية</p>
+        </div>
+
+        <!-- محتوى الصفحة -->
+        <div class="content-section">
+            <!-- تبويب الإدارة والهيئة التدريسية -->
+            <div class="faculty-tabs">
+                <button class="tab-btn active" data-tab="administration">الهيئة الإدارية</button>
+                <button class="tab-btn" data-tab="teaching">الهيئة التدريسية</button>
+            </div>
+
+            <!-- محتوى الهيئة الإدارية -->
+            <div class="tab-content active" id="administration">
+                <div class="section-title">
+                    <h2>الهيئة الإدارية</h2>
+                    <p>فريق إداري متميز يعمل على توفير بيئة تعليمية محفزة</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- عضو إداري 1 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <div class="member-img-placeholder">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>د. أحمد محمد السقاف</h3>
+                            <p class="member-position">مدير المعهد</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">دكتوراه في الإدارة العامة من جامعة صنعاء</div>
+                                <div class="qualification-item">ماجستير في التخطيط الاستراتيجي</div>
+                                <div class="qualification-item">خبرة 15 عاماً في القطاع التعليمي</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:ahmed@nias-shahr.edu" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- عضو إداري 2 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <img src="image/asaad.png" alt="أسعد سالم علي مهيدي" class="member-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'member-img-placeholder\'><i class=\'fas fa-user-tie\'></i></div>';">
+                        </div>
+                        <div class="member-info">
+                            <h3>أسعد سالم علي مهيدي</h3>
+                            <p class="member-position">مسؤول الشؤون الإدارية</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">دبلوم محاسبة - المعهد الوطني للعلوم الإدارية</div>
+                                <div class="qualification-item">شهادة ثانوية عامة</div>
+                                <div class="qualification-item">دبلوم سكرتاريا آلية</div>
+                                <div class="qualification-item">دورة المحاسبة الآلية</div>
+                                <div class="qualification-item">دورة الأعمال الحديثة</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:Asaad770355833@gmail.com" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="tel:770355833" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- عضو إداري 3 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <div class="member-img-placeholder">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>أ. فاطمة عبدالله بارحيم</h3>
+                            <p class="member-position">نائب المدير للشؤون الأكاديمية</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">ماجستير في إدارة الأعمال</div>
+                                <div class="qualification-item">بكالوريوس في المحاسبة</div>
+                                <div class="qualification-item">خبرة 12 عاماً في الإدارة الأكاديمية</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:fatima@nias-shahr.edu" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- عضو إداري 4 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <div class="member-img-placeholder">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>أ. خالد سعيد باعشن</h3>
+                            <p class="member-position">رئيس قسم الشؤون الإدارية</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">ماجستير في الإدارة العامة</div>
+                                <div class="qualification-item">دبلوم في الموارد البشرية</div>
+                                <div class="qualification-item">خبرة 10 أعوام في الإدارة المالية</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:khaled@nias-shahr.edu" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى الهيئة التدريسية -->
+            <div class="tab-content" id="teaching">
+                <div class="section-title">
+                    <h2>الهيئة التدريسية</h2>
+                    <p>نخبة من الأساتذة والمحاضرين المتخصصين في مختلف المجالات</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- أستاذ 1 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <div class="member-img-placeholder">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>د. محمد علي الحطامي</h3>
+                            <p class="member-position">أستاذ الإدارة والقيادة</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">دكتوراه في الإدارة الاستراتيجية</div>
+                                <div class="qualification-item">مؤلف لثلاثة كتب في الإدارة</div>
+                                <div class="qualification-item">خبرة 20 عاماً في التدريس والاستشارات</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:mohammed@nias-shahr.edu" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أستاذ 2 -->
+                    <div class="team-card">
+                        <div class="member-img-container">
+                            <div class="member-img-placeholder">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>د. سعاد أحمد بارجاء</h3>
+                            <p class="member-position">أستاذة المحاسبة والتمويل</p>
+                            <div class="member-qualifications">
+                                <div class="qualification-item">دكتوراه في المحاسبة المتقدمة</div>
+                                <div class="qualification-item">محاسب قانوني معتمد</div>
+                                <div class="qualification-item">خبرة 15 عاماً في التدريس والتدقيق</div>
+                            </div>
+                            <div class="member-contact">
+                                <a href="mailto:suad@nias-shahr.edu" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر العودة -->
+            <div style="text-align: center;">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تفعيل التبويبات
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // إزالة النشاط من جميع الأزرار والمحتويات
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // إضافة النشاط للزر والمحتوى المحدد
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // تأثيرات بسيطة للتفاعل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثيرات الظهور التدريجي للعناصر
+            const cards = document.querySelectorAll('.team-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>

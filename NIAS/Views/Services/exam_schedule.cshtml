@@ -1,0 +1,611 @@
+﻿
+@{
+    ViewData["Title"] = "برنامج الامتحانات - المعهد الوطني للعلوم الادارية";
+}
+
+<style>
+
+    .exams-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        color: var(--white);
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+    .exams-icon {
+        width: 100px;
+        height: 100px;
+        background: var(--white);
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+
+        .exams-icon i {
+            font-size: 48px;
+            color: var(--primary-green);
+        }
+
+    .exams-content {
+        padding: 60px 40px;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+            .section-title h2::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                right: 50%;
+                transform: translateX(50%);
+                width: 100px;
+                height: 4px;
+                background: var(--medium-green);
+                border-radius: 2px;
+            }
+
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-size: 18px;
+        }
+
+    /* فلاتر التخصص والمستوى */
+    .filters-section {
+        background: var(--light-gray);
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 50px;
+        border-right: 5px solid var(--medium-green);
+    }
+
+    .filters-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .filter-group {
+        margin-bottom: 25px;
+    }
+
+    .filter-label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 600;
+        color: var(--primary-green);
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .filter-select {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid var(--accent-green);
+        border-radius: 10px;
+        background: var(--white);
+        font-size: 16px;
+        color: var(--dark-gray);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .filter-select:focus {
+            border-color: var(--medium-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 139, 46, 0.2);
+        }
+
+    .filter-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 16px 40px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 18px;
+        margin: 20px auto 0;
+    }
+
+        .filter-btn:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    /* منطقة عرض الصورة */
+    .exam-image-section {
+        margin-bottom: 50px;
+    }
+
+    .image-container {
+        background: var(--light-gray);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        margin-bottom: 30px;
+        border: 2px dashed var(--accent-green);
+    }
+
+    .exam-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .exam-image:hover {
+            transform: scale(1.02);
+        }
+
+    .image-placeholder {
+        padding: 80px 40px;
+        background: var(--white);
+        border-radius: 10px;
+        color: var(--dark-gray);
+        text-align: center;
+        border: 2px dashed var(--medium-green);
+    }
+
+        .image-placeholder i {
+            font-size: 60px;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+    .image-info {
+        background: var(--white);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--dark-gray);
+    }
+
+        .info-item i {
+            color: var(--medium-green);
+            font-size: 18px;
+        }
+
+    .download-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 14px 30px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 16px;
+    }
+
+        .download-btn:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    /* ملاحظات هامة */
+    .important-notes {
+        background: var(--accent-green);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        border-right: 5px solid var(--medium-green);
+    }
+
+    .notes-title {
+        color: var(--primary-green);
+        margin-bottom: 20px;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .notes-list {
+        list-style: none;
+    }
+
+        .notes-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+            .notes-list li:last-child {
+                border-bottom: none;
+            }
+
+        .notes-list i {
+            color: var(--medium-green);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+    /* أزرار الإجراءات */
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 14px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--medium-green);
+    }
+
+        .action-btn:hover {
+            background: transparent;
+            color: var(--medium-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn i {
+            margin-right: 8px;
+        }
+
+        .action-btn.outline {
+            background: transparent;
+            color: var(--medium-green);
+        }
+
+            .action-btn.outline:hover {
+                background: var(--medium-green);
+                color: var(--white);
+            }
+
+    /* طباعة الجدول */
+    media print {
+        body
+
+    {
+        background: white;
+        padding: 0;
+    }
+
+    .exams-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .filters-section, .action-buttons, .important-notes {
+        display: none;
+    }
+
+    .page-header {
+        background: var(--primary-green) !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    }
+
+    media (max-width: 768px) {
+        .page-header
+
+    {
+        padding: 40px 20px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .page-header p {
+        font-size: 18px;
+    }
+
+    .exams-content {
+        padding: 40px 20px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .filters-section {
+        padding: 30px 20px;
+    }
+
+    .filters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .image-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    }
+
+    media (max-width: 480px) {
+        .page-header h1
+
+    {
+        font-size: 28px;
+    }
+
+    .image-container {
+        padding: 20px;
+    }
+
+    .download-btn, .filter-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    }
+</style>
+
+<div class="news-container">
+    <div class="page-header">
+        <div class="exams-icon"><i class="fas fa-clipboard-list"></i></div>
+        <h1>جداول الامتحانات النهائية</h1>
+        <p>الفصل الدراسي الأول - العام الأكاديمي 2023/2024</p>
+    </div>
+
+    <div class="exams-content">
+        <!-- فلاتر التخصص والمستوى -->
+        <section class="filters-section">
+            <div class="section-title">
+                <h2>اختر التخصص والمستوى</h2>
+                <p>حدد التخصص والمستوى الدراسي لعرض جدول الامتحانات الخاص بك</p>
+            </div>
+
+            <div class="filters-container">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-graduation-cap"></i> التخصص الدراسي</label>
+                        <select class="filter-select" id="specialization-select">
+                            <option value="">اختر التخصص</option>
+                            @foreach (var specialization in ViewData["Specializations"] as List<NIAS.Models.Specialization>)
+                            {
+                                <option value="@specialization.Id">@specialization.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-layer-group"></i> المستوى الدراسي</label>
+                        <select class="filter-select" id="level-select">
+                            <option value="">اختر المستوى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="filter-btn" id="show-schedule"><i class="fas fa-eye"></i> عرض برنامج الامتحانات</button>
+            </div>
+        </section>
+
+        <!-- منطقة عرض الصورة -->
+        <section class="exam-image-section">
+            <div class="section-title">
+                <h2>جدول الامتحانات النهائية</h2>
+                <p>الجدول المعتمد من قبل عمادة القبول والتسجيل</p>
+            </div>
+
+            <div class="image-container">
+                <img src="" alt="جدول الامتحانات النهائية" class="exam-image" id="exam-schedule-image" style="display:none;">
+                <div class="image-placeholder" id="image-placeholder">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>اختر التخصص والمستوى أولاً</h3>
+                    <p>يرجى اختيار التخصص والمستوى الدراسي من الأعلى لعرض جدول الامتحانات</p>
+                </div>
+            </div>
+
+            <div class="image-info" id="image-info" style="display:none;">
+                <div class="info-items">
+                    <div class="info-item"><i class="fas fa-graduation-cap"></i> <span id="specialization-text">التخصص: -</span></div>
+                    <div class="info-item"><i class="fas fa-layer-group"></i> <span id="level-text">المستوى: -</span></div>
+                    <div class="info-item"><i class="fas fa-calendar"></i> <span id="publish-date">تاريخ النشر: -</span></div>
+                </div>
+                <button class="download-btn" id="download-schedule"><i class="fas fa-download"></i> تحميل جدول الامتحانات</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+
+@section _Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const specializationSelect = document.getElementById('specialization-select');
+            const levelSelect = document.getElementById('level-select');
+            const showScheduleBtn = document.getElementById('show-schedule');
+            const examImage = document.getElementById('exam-schedule-image');
+            const placeholder = document.getElementById('image-placeholder');
+            const imageInfo = document.getElementById('image-info');
+            const specializationText = document.getElementById('specialization-text');
+            const levelText = document.getElementById('level-text');
+            const publishDate = document.getElementById('publish-date');
+            const downloadBtn = document.getElementById('download-schedule');
+
+            // تحميل المستويات حسب التخصص
+            specializationSelect.addEventListener('change', function () {
+                const specializationId = this.value;
+                levelSelect.innerHTML = '<option value="">جارٍ التحميل...</option>';
+
+                if (!specializationId) {
+                    levelSelect.innerHTML = '<option value="">اختر المستوى</option>';
+                    return;
+                }
+
+                fetch(`/Services/_GetLevelsBySpecialization?specializationId=${specializationId}`)
+                    .then(res => res.json())
+                    .then(levels => {
+                        levelSelect.innerHTML = '<option value="">اختر المستوى</option>';
+                        levels.forEach(l => {
+                            const option = document.createElement('option');
+                            option.value = l.id;
+                            option.textContent = l.name;
+                            levelSelect.appendChild(option);
+                        });
+                    })
+                    .catch(err => console.error('خطأ في تحميل المستويات:', err));
+            });
+
+            // عرض جدول الامتحانات
+            showScheduleBtn.addEventListener('click', function () {
+                const specializationId = specializationSelect.value;
+                const levelId = levelSelect.value;
+
+                if (!specializationId || !levelId) {
+                    alert('يرجى اختيار التخصص والمستوى أولاً');
+                    return;
+                }
+
+                placeholder.innerHTML = `<i class="fas fa-spinner fa-spin"></i><h3>جارٍ تحميل جدول الامتحانات...</h3>`;
+                placeholder.style.display = 'block';
+                examImage.style.display = 'none';
+                imageInfo.style.display = 'none';
+
+                fetch(`/Services/GetExamSchedule?specializationId=${specializationId}&levelId=${levelId}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            examImage.src = data.imageUrl;
+                            examImage.style.display = 'block';
+                            placeholder.style.display = 'none';
+                            imageInfo.style.display = 'flex';
+
+                            specializationText.textContent = `التخصص: ${specializationSelect.options[specializationSelect.selectedIndex].text}`;
+                            levelText.textContent = `المستوى: ${levelSelect.options[levelSelect.selectedIndex].text}`;
+                            publishDate.textContent = `تاريخ النشر: ${data.publishDate}`;
+                        } else {
+                            placeholder.innerHTML = `<i class="fas fa-exclamation-circle"></i><h3>${data.message}</h3>`;
+                            examImage.style.display = 'none';
+                            imageInfo.style.display = 'none';
+                        }
+                    })
+                    .catch(err => {
+                        console.error('خطأ في جلب الجدول:', err);
+                        placeholder.innerHTML = `<i class="fas fa-exclamation-triangle"></i><h3>حدث خطأ أثناء تحميل الجدول</h3>`;
+                    });
+            });
+
+            // تحميل الصورة
+            downloadBtn.addEventListener('click', function () {
+                if (!examImage.src) return;
+                const link = document.createElement('a');
+                link.href = examImage.src;
+                link.download = 'exam_schedule.png';
+                link.click();
+            });
+        });
+    </script>
+}
+
+

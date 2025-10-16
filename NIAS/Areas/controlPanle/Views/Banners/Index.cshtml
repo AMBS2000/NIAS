@@ -1,0 +1,433 @@
+﻿@model IEnumerable<NIAS.Models.Banner>
+
+@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+
+    ViewData["Title"] = "إدارة البانرات";
+}
+
+<div class="table-card">
+    <!-- العنوان الرئيسي -->
+    <div class="table-header">
+        <h2 class="table-title">
+            <i class="fas fa-images"></i>
+            إدارة البانرات
+        </h2>
+
+        <div class="table-actions">
+            <a asp-action="Create" class="action-btn">
+                <i class="fas fa-plus-circle"></i> إضافة بانر جديد
+            </a>
+        </div>
+    </div>
+
+    <!-- جدول العرض -->
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>الصورة</th>
+                <th>العنوان</th>
+                <th>الوصف المختصر</th>
+                <th>تاريخ النشر</th>
+                <th>ترتيب العرض</th>
+                <th>الحالة</th>
+                <th>تاريخ الإضافة</th>
+                <th>آخر تحديث</th>
+                <th class="text-center">الإجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath"
+                                     alt="صورة البانر"
+                                     style="width:80px;height:60px;border-radius:8px;object-fit:cover;border:1px solid #ddd;">
+                            }
+                            else
+                            {
+                                <div class="no-image-placeholder">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            }
+                        </td>
+
+                        <td>
+                            <strong>@item.Title</strong>
+                        </td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ShortDescription))
+                            {
+                                @Html.Raw(item.ShortDescription.Length > 50
+                                         ? item.ShortDescription.Substring(0, 50) + "..."
+                                         : item.ShortDescription)
+                            }
+                            else
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                        </td>
+
+                        <td>@item.PublishDate.ToString("yyyy/MM/dd")</td>
+
+                        <td>
+                            <span class="order-badge">@item.DisplayOrder</span>
+                        </td>
+
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="status-badge status-active">نشط</span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-inactive">غير نشط</span>
+                            }
+                        </td>
+
+                        <td>@item.CreatedAt.ToString("yyyy/MM/dd")</td>
+                        <td>@item.UpdatedAt.ToString("yyyy/MM/dd")</td>
+
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn edit-btn">
+                                <i class="fas fa-edit"></i> تعديل
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="action-btn details-btn">
+                                <i class="fas fa-eye"></i> تفاصيل
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn delete-btn">
+                                <i class="fas fa-trash-alt"></i> حذف
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center no-data">
+                        <div class="no-data-content">
+                            <i class="fas fa-images fa-3x"></i>
+                            <h3>لا توجد بانرات حالياً</h3>
+                            <p>لم يتم إضافة أي بانرات بعد. يمكنك البدء بإضافة بانر جديد.</p>
+                            <a asp-action="Create" class="action-btn">
+                                <i class="fas fa-plus-circle"></i> إضافة أول بانر
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<style>
+    .table-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        overflow: hidden;
+        padding: 1rem;
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 0.5rem;
+    }
+
+    .table-title {
+        font-size: 1.3rem;
+        color: #1a237e;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .table-actions .action-btn {
+        background-color: #0d47a1;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .table-actions .action-btn:hover {
+            background-color: #1565c0;
+            transform: translateY(-2px);
+        }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .modern-table th, .modern-table td {
+            text-align: center;
+            padding: 0.7rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modern-table th {
+            background-color: #f5f7fa;
+            font-weight: bold;
+            color: #37474f;
+        }
+
+    .no-image-placeholder {
+        width: 80px;
+        height: 60px;
+        background: #f5f5f5;
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+    }
+
+    .order-badge {
+        background: #e3f2fd;
+        color: #0d47a1;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+
+    .status-badge {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .status-active {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-inactive {
+        background-color: #ffebee;
+        color: #c62828;
+    }
+
+    .action-btn {
+        margin: 0 2px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        padding: 6px 10px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .edit-btn {
+        background: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .details-btn {
+        background: #ede7f6;
+        color: #4527a0;
+    }
+
+    .delete-btn {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+        .edit-btn:hover, .details-btn:hover, .delete-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+    .no-data {
+        padding: 40px 20px;
+    }
+
+    .no-data-content {
+        text-align: center;
+        color: #666;
+    }
+
+        .no-data-content i {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .no-data-content h3 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .no-data-content p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+    .text-muted {
+        color: #999 !important;
+    }
+
+    /* تأثيرات الظهور */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeIn 0.6s ease forwards;
+    }
+
+    @@keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* تحسينات للجدول */
+    .modern-table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .modern-table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+    /* التجاوبية */
+    @@media (max-width: 1200px) {
+        .modern-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .table-header {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .table-actions {
+            width: 100%;
+        }
+
+            .table-actions .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        .modern-table th,
+        .modern-table td {
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .action-btn {
+            display: block;
+            margin: 2px 0;
+            text-align: center;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .table-card {
+            padding: 0.5rem;
+        }
+
+        .modern-table {
+            font-size: 0.8rem;
+        }
+
+        .action-btn {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // إضافة تأثيرات ظهور للصفوف
+        const tableRows = document.querySelectorAll('.modern-table tbody tr');
+        tableRows.forEach((row, index) => {
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(20px)';
+            row.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+
+            setTimeout(() => {
+                row.style.opacity = '1';
+                row.style.transform = 'translateX(0)';
+            }, index * 100);
+        });
+
+        // تحسين تجربة المستخدم مع الصور
+        const images = document.querySelectorAll('.modern-table img');
+        images.forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+                this.parentElement.innerHTML = '<div class="no-image-placeholder"><i class="fas fa-image"></i></div>';
+            });
+
+            // تأثير ظل عند التمرير على الصور
+            img.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+
+            img.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // إضافة تأثيرات تفاعلية للأزرار
+        const actionButtons = document.querySelectorAll('.action-btn');
+        actionButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // تحسين عرض الجدول على الشاشات الصغيرة
+        function handleResponsiveTable() {
+            const table = document.querySelector('.modern-table');
+            if (window.innerWidth < 768) {
+                table.classList.add('responsive');
+            } else {
+                table.classList.remove('responsive');
+            }
+        }
+
+        window.addEventListener('resize', handleResponsiveTable);
+        handleResponsiveTable();
+    });
+</script>

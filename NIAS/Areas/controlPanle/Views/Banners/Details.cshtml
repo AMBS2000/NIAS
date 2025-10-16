@@ -1,0 +1,168 @@
+﻿@model NIAS.Models.Banner
+
+@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+    ViewData["Title"] = "تفاصيل البانر";
+}
+
+@section Styles {
+    <style>
+        .details-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .details-header {
+            background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .details-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .back-btn:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+        .details-content {
+            padding: 30px;
+        }
+
+        dl.row dt {
+            font-weight: 700;
+            color: #1a5d1a;
+        }
+
+        dl.row dd {
+            color: #555;
+        }
+
+        .details-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-edit {
+            background: #2e8b2e;
+            color: white;
+        }
+
+            .btn-edit:hover {
+                background: #1a5d1a;
+            }
+
+        .btn-back {
+            background: #6c757d;
+            color: white;
+        }
+
+            .btn-back:hover {
+                background: #5a6268;
+            }
+    </style>
+}
+
+<div class="details-card">
+    <div class="details-header">
+        <h2 class="details-title">
+            <i class="fas fa-image"></i>
+            تفاصيل البانر
+        </h2>
+        <a asp-action="Index" class="back-btn">
+            <i class="fas fa-arrow-right"></i> العودة إلى القائمة
+        </a>
+    </div>
+
+    <div class="details-content">
+        <dl class="row">
+            <dt class="col-sm-3">العنوان</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">الوصف القصير</dt>
+            <dd class="col-sm-9">@Model.ShortDescription</dd>
+
+            <dt class="col-sm-3">الصورة</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="~/uploads/@Model.ImagePath" alt="@Model.Title" style="max-width: 300px; border-radius: 10px;" />
+                }
+                else
+                {
+                    <span>لا توجد صورة</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">تاريخ النشر</dt>
+            <dd class="col-sm-9">@Model.PublishDate.ToString("yyyy/MM/dd HH:mm")</dd>
+
+            <dt class="col-sm-3">الحالة</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success">نشط</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">غير نشط</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">ترتيب العرض</dt>
+            <dd class="col-sm-9">@Model.DisplayOrder</dd>
+
+            <dt class="col-sm-3">تاريخ الإنشاء</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</dd>
+
+            <dt class="col-sm-3">آخر تحديث</dt>
+            <dd class="col-sm-9">@Model.UpdatedAt.ToString("yyyy/MM/dd HH:mm")</dd>
+        </dl>
+    </div>
+
+    <div class="details-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-action btn-edit">
+            <i class="fas fa-edit"></i> تعديل
+        </a>
+        <a asp-action="Index" class="btn-action btn-back">
+            <i class="fas fa-arrow-left"></i> رجوع
+        </a>
+    </div>
+</div>

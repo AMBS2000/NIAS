@@ -1,0 +1,457 @@
+﻿@model NIAS.Models.Banner
+
+@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+    ViewData["Title"] = "إضافة إعلان جديد";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+<style>
+    .create-news-section {
+        padding: 20px;
+    }
+
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .form-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+        color: white;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+    .modern-form {
+        padding: 30px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .form-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        color: #1a5d1a;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e8f5e9;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #37474f;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+        .form-control:focus {
+            border-color: #2e8b2e;
+            box-shadow: 0 0 0 3px rgba(46, 139, 46, 0.1);
+            outline: none;
+        }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2337474f' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 15px center;
+        padding-left: 40px;
+    }
+
+    /* محرر النصوص */
+    #contentEditor {
+        min-height: 300px;
+    }
+
+    .note-editor {
+        border-radius: 8px;
+        border: 2px solid #e0e0e0;
+    }
+
+        .note-editor .note-toolbar {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .note-editor .note-editable {
+            min-height: 250px;
+            padding: 15px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+    /* رفع الصورة */
+    .image-upload-container {
+        text-align: center;
+    }
+
+    .image-preview {
+        width: 100%;
+        height: 200px;
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: #fafafa;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+        .image-preview:hover {
+            border-color: #2e8b2e;
+        }
+
+        .image-preview i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .image-preview span {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .image-preview.has-image {
+            border-style: solid;
+            background-size: cover;
+            background-position: center;
+        }
+
+            .image-preview.has-image i,
+            .image-preview.has-image span {
+                display: none;
+            }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-input-label {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #2e8b2e;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .file-input-label:hover {
+            background: #1a5d1a;
+            transform: translateY(-2px);
+        }
+
+    /* زر التفعيل */
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 5px;
+    }
+
+    .form-checkbox {
+        display: none;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #37474f;
+    }
+
+    .checkbox-custom {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .form-checkbox:checked + .checkbox-label .checkbox-custom {
+        background: #2e8b2e;
+        border-color: #2e8b2e;
+    }
+
+        .form-checkbox:checked + .checkbox-label .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .checkbox-help {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* أزرار الإجراءات */
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        padding-top: 25px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .submit-btn {
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 93, 26, 0.3);
+        }
+
+    .cancel-btn {
+        padding: 14px 30px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .cancel-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+    /* التحقق من الصحة */
+    .validation-summary {
+        background: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border: 1px solid #ffcdd2;
+    }
+
+    .validation-message {
+        color: #c62828;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    /* التجاوبية */
+    @@media (max-width: 992px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .modern-form {
+            padding: 20px;
+        }
+
+        .form-header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .submit-btn,
+        .cancel-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+<div class="form-card">
+    <div class="form-header">
+        <h2 class="form-title">
+            <i class="fas fa-image"></i> إضافة إعلان جديد (Banner)
+        </h2>
+        <a asp-action="Index" class="back-btn">
+            <i class="fas fa-arrow-right"></i> العودة إلى القائمة
+        </a>
+    </div>
+
+    <form asp-action="Create" class="modern-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="Title" class="form-label">عنوان الإعلان</label>
+            <input asp-for="Title" class="form-control" placeholder="أدخل العنوان..." />
+            <span asp-validation-for="Title" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ShortDescription" class="form-label">الوصف المختصر</label>
+            <input asp-for="ShortDescription" class="form-control" placeholder="نبذة قصيرة..." />
+            <span asp-validation-for="ShortDescription" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ImagePath" class="form-label">صورة الإعلان</label>
+            <div class="image-upload-container">
+                <div class="image-preview" id="imagePreview">
+                    <i class="fas fa-image"></i>
+                    <span>معاينة الصورة ستظهر هنا</span>
+                </div>
+                <input type="file" id="imageInput" accept="image/*" class="file-input" />
+                <label for="imageInput" class="file-input-label">
+                    <i class="fas fa-upload"></i> اختر صورة
+                </label>
+                <input type="hidden" asp-for="ImagePath" id="imagePath" />
+            </div>
+            <span asp-validation-for="ImagePath" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PublishDate" class="form-label">تاريخ النشر</label>
+            <input asp-for="PublishDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="PublishDate" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DisplayOrder" class="form-label">ترتيب العرض</label>
+            <input asp-for="DisplayOrder" type="number" class="form-control" />
+            <span asp-validation-for="DisplayOrder" class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+            <label asp-for="IsActive" class="form-check-label">نشط</label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-save"></i> حفظ الإعلان
+            </button>
+            <a asp-action="Index" class="cancel-btn">
+                <i class="fas fa-times"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts3 {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // معاينة الصورة
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePath = document.getElementById('imagePath');
+
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    imagePreview.style.backgroundImage = `url(${this.result})`;
+                    imagePreview.classList.add('has-image');
+                    const timestamp = new Date().getTime();
+                    imagePath.value = `banner_${timestamp}_${file.name}`;
+                });
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // التاريخ الحالي
+        const now = new Date();
+        const timezoneOffset = now.getTimezoneOffset() * 60000;
+        const localISOTime = new Date(now - timezoneOffset).toISOString().slice(0, 16);
+        document.getElementById('PublishDate').value = localISOTime;
+    </script>
+}

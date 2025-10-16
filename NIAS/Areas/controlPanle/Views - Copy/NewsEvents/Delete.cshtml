@@ -1,0 +1,494 @@
+﻿@model NIAS.Models.NewsEvent
+
+@{
+    ViewData["Title"] = "حذف خبر / إعلان";
+}
+
+<section class="delete-news-section fade-in">
+    <div class="delete-card">
+        <div class="delete-header">
+            <h2 class="delete-title">
+                <i class="fas fa-trash-alt"></i>
+                حذف خبر / إعلان
+            </h2>
+            <a asp-action="Index" class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة إلى القائمة
+            </a>
+        </div>
+
+        <div class="delete-alert">
+            <div class="alert-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="alert-content">
+                <h3>هل أنت متأكد من رغبتك في الحذف؟</h3>
+                <p>هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الخبر/الإعلان بشكل نهائي من النظام.</p>
+            </div>
+        </div>
+
+        <div class="news-details">
+            <div class="details-grid">
+                <!-- معلومات أساسية -->
+                <div class="details-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        المعلومات الأساسية
+                    </h3>
+
+                    <div class="detail-item">
+                        <label class="detail-label">العنوان</label>
+                        <div class="detail-value">@Model.Title</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">نوع المحتوى</label>
+                        <div class="detail-value">
+                            <span class="type-badge">@Model.Type</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">تاريخ النشر</label>
+                        <div class="detail-value">@Model.PublishDate.ToString("yyyy/MM/dd HH:mm")</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">الحالة</label>
+                        <div class="detail-value">
+                            @if (Model.IsActive)
+                            {
+                                <span class="status-badge status-active">نشط</span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-inactive">غير نشط</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحتوى -->
+                <div class="details-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-edit"></i>
+                        المحتوى
+                    </h3>
+
+                    <div class="detail-item full-width">
+                        <label class="detail-label">المحتوى</label>
+                        <div class="content-preview">
+                            @Html.Raw(Model.FormattedContent)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الصورة والمعلومات الإضافية -->
+                <div class="details-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-image"></i>
+                        الصورة والمعلومات
+                    </h3>
+
+                    <div class="detail-item">
+                        <label class="detail-label">الصورة</label>
+                        <div class="detail-value">
+                            @if (!string.IsNullOrEmpty(Model.ImagePath))
+                            {
+                                <div class="image-preview">
+                                    <img src="@Model.ImagePath" alt="صورة الخبر" />
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="no-image">لا توجد صورة</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">تاريخ الإضافة</label>
+                        <div class="detail-value">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <label class="detail-label">آخر تحديث</label>
+                        <div class="detail-value">@Model.UpdatedAt.ToString("yyyy/MM/dd HH:mm")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" class="delete-form">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-actions">
+                <button type="submit" class="delete-btn">
+                    <i class="fas fa-trash-alt"></i>
+                    نعم، قم بالحذف
+                </button>
+                <a asp-action="Index" class="cancel-btn">
+                    <i class="fas fa-times"></i>
+                    إلغاء
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<style>
+    .delete-news-section {
+        padding: 20px;
+    }
+
+    .delete-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .delete-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+    }
+
+    .delete-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+    .delete-alert {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 30px;
+        background: #fff3f3;
+        border: 1px solid #ffcdd2;
+        border-radius: 10px;
+        margin: 25px 30px;
+    }
+
+    .alert-icon {
+        width: 60px;
+        height: 60px;
+        background: #dc3545;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .alert-content h3 {
+        color: #dc3545;
+        margin-bottom: 8px;
+        font-size: 1.3rem;
+    }
+
+    .alert-content p {
+        color: #666;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .news-details {
+        padding: 0 30px;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .details-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        color: #1a5d1a;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e8f5e9;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .detail-item {
+        margin-bottom: 20px;
+    }
+
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+    .detail-label {
+        display: block;
+        font-weight: 600;
+        color: #37474f;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .detail-value {
+        color: #555;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .type-badge {
+        background: #e3f2fd;
+        color: #0d47a1;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-inactive {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .content-preview {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        max-height: 300px;
+        overflow-y: auto;
+        line-height: 1.6;
+    }
+
+        .content-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .content-preview table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .content-preview th,
+        .content-preview td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: right;
+        }
+
+    .image-preview {
+        width: 100%;
+        max-width: 200px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid #e0e0e0;
+    }
+
+        .image-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    .no-image {
+        color: #999;
+        font-style: italic;
+    }
+
+    .delete-form {
+        padding: 0 30px 30px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        padding-top: 25px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .delete-btn {
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+    .cancel-btn {
+        padding: 14px 30px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .cancel-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+    /* التجاوبية */
+    @@media (max-width: 992px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .delete-header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .delete-alert {
+            flex-direction: column;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .news-details {
+            padding: 0 20px;
+        }
+
+        .delete-form {
+            padding: 0 20px 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .delete-btn,
+        .cancel-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* تأثيرات الظهور */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeIn 0.6s ease forwards;
+    }
+
+    @@keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // إضافة تأثيرات ظهور للعناصر
+        const detailsSections = document.querySelectorAll('.details-section');
+        detailsSections.forEach((section, index) => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+
+            setTimeout(() => {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            }, index * 200);
+        });
+
+        // تأكيد الحذف
+        const deleteForm = document.querySelector('.delete-form');
+        deleteForm.addEventListener('submit', function(e) {
+            const confirmed = confirm('⚠️ هل أنت متأكد من رغبتك في حذف هذا الخبر/الإعلان؟ هذا الإجراء لا يمكن التراجع عنه.');
+            if (!confirmed) {
+                e.preventDefault();
+            }
+        });
+
+        // إضافة تأثير عند التمرير على المحتوى
+        const contentPreview = document.querySelector('.content-preview');
+        if (contentPreview) {
+            contentPreview.addEventListener('scroll', function() {
+                const scrollTop = this.scrollTop;
+                const scrollHeight = this.scrollHeight - this.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+
+                if (scrollPercentage > 90) {
+                    this.style.boxShadow = 'inset 0 -10px 10px -10px rgba(0,0,0,0.1)';
+                } else if (scrollPercentage < 10) {
+                    this.style.boxShadow = 'inset 0 10px 10px -10px rgba(0,0,0,0.1)';
+                } else {
+                    this.style.boxShadow = 'inset 0 10px 10px -10px rgba(0,0,0,0.1), inset 0 -10px 10px -10px rgba(0,0,0,0.1)';
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,190 @@
+﻿@model NIAS.Models.Contact
+@{
+    ViewData["Title"] = "اتصل بنا - المعهد الوطني للإدارة";
+}
+
+<div class="contact-container">
+    <!-- رأس الصفحة -->
+    <div class="page-header">
+        <div class="contact-icon">
+            <i class="fas fa-headset"></i>
+        </div>
+        <h1>اتصل بنا</h1>
+        <p>نحن هنا للإجابة على استفساراتكم وتلقي ملاحظاتكم</p>
+    </div>
+
+    <!-- محتوى الصفحة -->
+    <div class="contact-content">
+        <!-- نموذج الاتصال -->
+        <div class="contact-form-section">
+            <div class="section-title">
+                <h2>أرسل رسالة</h2>
+                <p>لا تتردد في التواصل معنا، فريق الدعم متاح للرد على استفساراتكم</p>
+            </div>
+
+            <form asp-action="Contact" method="post" class="contact-form">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="Name" class="form-label">الاسم الكامل</label>
+                    <input asp-for="Name" class="form-control" placeholder="أدخل اسمك الكامل" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">البريد الإلكتروني</label>
+                    <input asp-for="Email" class="form-control" placeholder="أدخل بريدك الإلكتروني" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phone" class="form-label">رقم الهاتف</label>
+                    <input asp-for="Phone" class="form-control" placeholder="أدخل رقم هاتفك" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Message" class="form-label">الرسالة</label>
+                    <textarea asp-for="Message" class="form-control" placeholder="اكتب رسالتك هنا..."></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الرسالة
+                </button>
+            </form>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success mt-3" style="padding: 15px; background: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb;">
+                    @ViewBag.Message
+                </div>
+            }
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="contact-info-section">
+            <div class="section-title">
+                <h2>معلومات التواصل</h2>
+                <p>تواصل معنا عبر القنوات المتاحة التالية</p>
+            </div>
+
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>عنوان المعهد</h3>
+                        <p>مديرية الشحر - حارة عيديد - خلف مستوصف التيسير</p>
+                        <p>حضرموت، الجمهورية اليمنية</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>هواتف الاتصال</h3>
+                        <p><a href="tel:+967775476156">+967 775476156</a></p>
+                        <p><a href="tel:+967770355833">+967 770355833</a></p>
+                        <p>فاكس: +967 05 334554</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>البريد الإلكتروني</h3>
+                        <p><a href="mailto:niassh2025@gmail.com">niassh2025@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>ساعات العمل</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span class="day">الأحد - الخميس</span>
+                                <span>8:00 ص - 4:00 م</span>
+                            </li>
+                            <li>
+                                <span class="day">الجمعة</span>
+                                <span>مغلق</span>
+                            </li>
+                            <li>
+                                <span class="day">السبت</span>
+                                <span>10:00 ص - 2:00 م</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخريطة -->
+            <div class="map-section">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>خريطة موقع المعهد</h3>
+                    <p>هنا سيتم عرض خريطة تفاعلية توضح موقع المعهد</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- أزرار الإجراءات -->
+    <div class="action-buttons">
+        <a href="/" class="action-btn outline">
+            <i class="fas fa-arrow-right"></i>
+            العودة للرئيسية
+        </a>
+        <a href="/News" class="action-btn outline">
+            <i class="fas fa-newspaper"></i>
+            الأخبار والفعاليات
+        </a>
+    </div>
+</div>
+
+@section Scriptss {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // إضافة تفاعلية إضافية
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة تأثيرات للعناصر عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // مراقبة العناصر لإضافة تأثيرات
+            const animatedElements = document.querySelectorAll('.info-card, .contact-form');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+}

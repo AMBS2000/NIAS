@@ -1,0 +1,401 @@
+﻿
+@model NIAS.Models.StudyPlan
+
+@{
+    ViewData["Title"] = "الخطة الدراسية - المعهد الوطني للعلوم الادارية";
+}
+
+<style>
+
+
+    .plan-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        color: var(--white);
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+    .plan-icon {
+        width: 100px;
+        height: 100px;
+        background: var(--white);
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+
+        .plan-icon i {
+            font-size: 48px;
+            color: var(--primary-green);
+        }
+
+    .plan-content {
+        padding: 60px 40px;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+            .section-title h2::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                right: 50%;
+                transform: translateX(50%);
+                width: 100px;
+                height: 4px;
+                background: var(--medium-green);
+                border-radius: 2px;
+            }
+
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-size: 18px;
+        }
+
+    /* منطقة عرض الصورة */
+    .plan-image-section {
+        margin-bottom: 50px;
+    }
+
+    .image-container {
+        background: var(--light-gray);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        margin-bottom: 30px;
+        border: 2px dashed var(--accent-green);
+    }
+
+    .plan-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .plan-image:hover {
+            transform: scale(1.02);
+        }
+
+    .image-placeholder {
+        padding: 80px 40px;
+        background: var(--white);
+        border-radius: 10px;
+        color: var(--dark-gray);
+        text-align: center;
+        border: 2px dashed var(--medium-green);
+    }
+
+        .image-placeholder i {
+            font-size: 60px;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+    .image-info {
+        background: var(--white);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--dark-gray);
+    }
+
+        .info-item i {
+            color: var(--medium-green);
+            font-size: 18px;
+        }
+
+    .download-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 14px 30px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 16px;
+    }
+
+        .download-btn:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    /* أزرار الإجراءات */
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 50px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 14px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--medium-green);
+    }
+
+        .action-btn:hover {
+            background: transparent;
+            color: var(--medium-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn i {
+            margin-right: 8px;
+        }
+
+        .action-btn.outline {
+            background: transparent;
+            color: var(--medium-green);
+        }
+
+            .action-btn.outline:hover {
+                background: var(--medium-green);
+                color: var(--white);
+            }
+
+    /* طباعة الخطة */
+    media print {
+        body
+
+    {
+        background: white;
+        padding: 0;
+    }
+
+    .plan-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .action-buttons {
+        display: none;
+    }
+
+    .page-header {
+        background: var(--primary-green) !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    }
+
+    media (max-width: 768px) {
+        .page-header
+
+    {
+        padding: 40px 20px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .page-header p {
+        font-size: 18px;
+    }
+
+    .plan-content {
+        padding: 40px 20px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .image-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    }
+
+    media (max-width: 480px) {
+        .page-header h1
+
+    {
+        font-size: 28px;
+    }
+
+    .image-container {
+        padding: 20px;
+    }
+
+    .download-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    }
+</style>
+<div class="plan-container">
+    <!-- رأس الصفحة -->
+    <div class="page-header">
+        <div class="plan-icon">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <h1>الخطة الدراسية للعام </h1>
+        <p>@Model?.AcademicYear</p>
+    </div>
+
+    <!-- محتوى الصفحة -->
+    <div class="plan-content">
+        <section class="plan-image-section">
+            <div class="section-title">
+                <h2>الخطة الدراسية للعام الحالي</h2>
+                <p>الخطة الدراسية المعتمدة والمحدثة من قبل إدارة المعهد</p>
+            </div>
+
+            <div class="image-container">
+                @if (!string.IsNullOrEmpty(Model?.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="الخطة الدراسية للفصل @Model.AcademicYear"
+                         class="plan-image" id="study-plan-image" />
+                }
+                else
+                {
+                    <div class="image-placeholder">
+                        <i class="fas fa-image"></i>
+                        <h3>لا توجد خطة دراسية متاحة حالياً</h3>
+                        <p>سيتم نشر الخطة الدراسية قريباً من قبل إدارة المعهد</p>
+                    </div>
+                }
+            </div>
+
+            @if (Model != null)
+            {
+                <div class="image-info">
+                    <div class="info-items">
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>تاريخ النشر: @Model.PublishDate.ToString("dd MMMM yyyy")</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>آخر تحديث: @Model.UpdatedAt.ToString("dd MMMM yyyy")</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+
+        <!-- أزرار الإجراءات -->
+        <div class="action-buttons">
+            <a asp-action="Index" asp-controller="Home" class="action-btn outline">
+                <i class="fas fa-arrow-right"></i>
+                العودة للرئيسية
+            </a>
+            <button class="action-btn" id="print-plan">
+                <i class="fas fa-print"></i>
+                طباعة الخطة
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const printPlanBtn = document.getElementById('print-plan');
+    printPlanBtn.addEventListener('click', function () {
+        window.print();
+    });
+</script>

@@ -1,0 +1,78 @@
+﻿@model NIAS.Models.NewsEvent
+
+@{
+    ViewData["Title"] = $"{Model.Title} - المعهد الوطني للعلوم الإدارية";
+}
+
+<div class="news-detail-container">
+    <!-- رأس الخبر مع الصورة -->
+    <div class="news-header">
+        <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/images/default-news.jpg" : Model.ImagePath)"
+             alt="@Model.Title"
+             class="news-header-image" />
+
+        <div class="news-overlay">
+            <span class="news-category">
+                @(Model.Type == "Event" ? "فعالية" : "إعلان")
+            </span>
+
+            <h1 class="news-title">@Model.Title</h1>
+
+            <div class="news-meta">
+                <div class="meta-item">
+                    <i class="far fa-calendar"></i>
+                    <span>@Model.PublishDate.ToString("dd MMMM yyyy")</span>
+                </div>
+                <div class="meta-item">
+                    <i class="far fa-clock"></i>
+                    <span>قراءة 3 دقائق</span>
+                </div>
+                <div class="meta-item">
+                    <i class="far fa-eye"></i>
+                    <span>1,042 مشاهدة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوى الخبر -->
+    <div class="news-content">
+        <div class="news-body">
+            @if (!string.IsNullOrEmpty(Model.FormattedContent))
+            {
+                @Html.Raw(Model.FormattedContent)
+            }
+            else
+            {
+                <p class="text-muted">لا توجد تفاصيل إضافية لهذا الخبر حالياً.</p>
+            }
+
+            <div class="news-tags mt-4">
+                <span class="tag">@(Model.Type == "Event" ? "فعالية" : "إعلان")</span>
+                <span class="tag">@Model.PublishDate.ToString("yyyy")</span>
+                <span class="tag">المعهد الوطني</span>
+            </div>
+        </div>
+
+        <!-- أزرار المشاركة والعودة -->
+        <div class="action-buttons">
+            <div>
+                <a asp-action="newsevents" asp-controller="NewsEvents" class="action-btn outline">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للأخبار
+                </a>
+                <a asp-action="Index" asp-controller="Home" class="action-btn outline">
+                    <i class="fas fa-home"></i>
+                    الصفحة الرئيسية
+                </a>
+            </div>
+
+            <div class="share-buttons">
+                <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn"><i class="fas fa-link"></i></a>
+            </div>
+        </div>
+    </div>
+</div>

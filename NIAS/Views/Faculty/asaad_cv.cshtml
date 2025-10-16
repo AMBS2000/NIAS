@@ -1,0 +1,772 @@
+﻿@{
+    ViewData["Title"] = "السيرة الذاتية";
+}
+
+<style>
+    .cv-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .cv-header {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        color: var(--white);
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .cv-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+    .profile-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+    }
+
+    .profile-img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 6px solid var(--white);
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        flex-shrink: 0;
+        position: relative;
+        background: var(--accent-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+    }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .profile-img.fallback {
+            font-size: 80px;
+            color: var(--primary-green);
+        }
+
+    .profile-info {
+        flex: 1;
+        min-width: 300px;
+        text-align: right;
+    }
+
+    .cv-header h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .cv-header p {
+        font-size: 22px;
+        opacity: 0.95;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 16px;
+        margin-top: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .cv-content {
+        padding: 60px 40px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .section-title {
+        position: relative;
+        margin-bottom: 40px;
+        padding-bottom: 15px;
+        color: var(--primary-green);
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+            border-radius: 2px;
+        }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 25px;
+        background: var(--white);
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-right: 4px solid var(--medium-green);
+    }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--accent-green);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        font-size: 20px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+    }
+
+    .info-item:hover .info-icon {
+        background: var(--primary-green);
+        color: var(--white);
+        transform: scale(1.1);
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+        .info-content h3 {
+            font-size: 16px;
+            color: var(--dark-gray);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .info-content p {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+    .qualifications-list, .certificates-list {
+        margin-bottom: 50px;
+    }
+
+    .qualification-item, .certificate-item {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+        border-right: 5px solid var(--medium-green);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .qualification-item::before, .certificate-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        }
+
+        .qualification-item:hover, .certificate-item:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .qualification-item h3, .certificate-item h3 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .qualification-item p, .certificate-item p {
+            color: var(--dark-gray);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+    .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+
+    .skill-category {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-top: 5px solid var(--medium-green);
+    }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+    .skills-list {
+        list-style: none;
+        text-align: right;
+    }
+
+        .skills-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            color: var(--dark-gray);
+            transition: all 0.3s ease;
+        }
+
+            .skills-list li:last-child {
+                border-bottom: none;
+            }
+
+            .skills-list li:hover {
+                color: var(--primary-green);
+                padding-right: 10px;
+            }
+
+            .skills-list li::before {
+                content: '✓';
+                color: var(--medium-green);
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+    .hobbies-container {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+    }
+
+    .hobby-item {
+        background: var(--white);
+        padding: 20px 30px;
+        border-radius: 50px;
+        color: var(--primary-green);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 2px solid var(--accent-green);
+    }
+
+        .hobby-item:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .hobby-item i {
+            font-size: 20px;
+        }
+
+    .cv-actions {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 1px solid #f0f0f0;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        background: var(--medium-green);
+        color: var(--white);
+        padding: 16px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--medium-green);
+        font-size: 17px;
+        gap: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+        .action-btn:hover {
+            background: transparent;
+            color: var(--medium-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-btn.outline {
+            background: transparent;
+            color: var(--medium-green);
+        }
+
+            .action-btn.outline:hover {
+                background: var(--medium-green);
+                color: var(--white);
+            }
+
+        .action-btn i {
+            font-size: 18px;
+        }
+
+    /* تأثيرات متقدمة */
+    .floating-element {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    keyframes float {
+        0%, 100%
+
+    {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    }
+
+    .pulse-effect {
+        animation: pulse 2s infinite;
+    }
+
+    keyframes pulse {
+        0%
+
+    {
+        box-shadow: 0 0 0 0 rgba(46, 139, 46, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(46, 139, 46, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 139, 46, 0);
+    }
+
+    }
+
+    /* التجاوبية */
+    media (max-width: 768px) {
+        .cv-header
+
+    {
+        padding: 40px 20px;
+    }
+
+    .profile-container {
+        gap: 30px;
+    }
+
+    .profile-img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .cv-header h1 {
+        font-size: 32px;
+    }
+
+    .cv-header p {
+        font-size: 18px;
+    }
+
+    .cv-content {
+        padding: 40px 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .info-item {
+        padding: 20px;
+    }
+
+    .cv-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    }
+
+    media (max-width: 480px) {
+        .profile-img
+
+    {
+        width: 150px;
+        height: 150px;
+    }
+
+    .cv-header h1 {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hobbies-container {
+        justify-content: center;
+    }
+
+    }
+</style>
+
+<!-- محتوى السيرة الذاتية المحسن -->
+<div class="cv-container floating-element">
+    <!-- رأس السيرة الذاتية المحسن -->
+    <div class="cv-header">
+        <div class="profile-container">
+            <div class="profile-img pulse-effect">
+                <!-- صورة محسنة مع تأثيرات -->
+                <img src="~/image/asaad.jpg" alt="أسعد سالم علي مهيدي"
+                     onerror="this.style.display='none'; this.parentElement.classList.add('fallback'); this.parentElement.innerHTML='<i class=\'fas fa-user\'></i>';">
+            </div>
+            <div class="profile-info">
+                <h1>أسعد سالم علي مهيدي</h1>
+                <p>خريج دبلوم محاسبة - المعهد الوطني للعلوم الإدارية</p>
+                <div class="profile-badge">
+                    <i class="fas fa-award"></i> محاسب معتمد - رئيس قسم البرامج
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوى السيرة الذاتية المحسن -->
+    <div class="cv-content">
+        <!-- البيانات الشخصية -->
+        <h2 class="section-title">البيانات الشخصية</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="info-content">
+                    <h3>الاسم الكامل</h3>
+                    <p>أسعد سالم علي مهيدي</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="info-content">
+                    <h3>الجنسية</h3>
+                    <p>يمني</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h3>مكان وتاريخ الميلاد</h3>
+                    <p>الشحر - حضرموت 27/3/1989م</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="info-content">
+                    <h3>الحالة الاجتماعية</h3>
+                    <p>أعزب</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h3>العنوان</h3>
+                    <p>المحط - الشحر - حضرموت - اليمن</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="info-content">
+                    <h3>هاتف أرضي</h3>
+                    <p>05332488</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h3>هاتف محمول</h3>
+                    <p>770355833</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="info-content">
+                    <h3>البريد الإلكتروني</h3>
+                    <p>Asaad770355833@gmail.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المؤهلات العلمية -->
+        <h2 class="section-title">المؤهلات العلمية</h2>
+        <div class="qualifications-list">
+            <div class="qualification-item">
+                <h3>دبلوم محاسبة</h3>
+                <p>المعهد الوطني للعلوم الإدارية - شهادة متخصصة في المحاسبة والإدارة المالية</p>
+            </div>
+            <div class="qualification-item">
+                <h3>شهادة ثانوية عامة</h3>
+                <p>ثانوية المجمع المسائي بالشحر - الفرع الأدبي</p>
+            </div>
+        </div>
+
+        <!-- الشهادات والدورات -->
+        <h2 class="section-title">الشهادات والدورات</h2>
+        <div class="certificates-list">
+            <div class="certificate-item">
+                <h3>دبلوم سكرتاريا آلية</h3>
+                <p>دورة تدريبية متخصصة في السكرتارية الإلكترونية والإدارة المكتبية الحديثة</p>
+            </div>
+            <div class="certificate-item">
+                <h3>دورة المحاسبة الآلية</h3>
+                <p>بالتنسيق مع شركة يمن سفت المحدودة للأنظمة والاستشارات (النظام الحاسبي المتكامل)</p>
+            </div>
+            <div class="certificate-item">
+                <h3>دورة الأعمال الحديثة</h3>
+                <p>تدريب على أحدث أساليب وإجراءات العمل الإداري والتنظيمي</p>
+            </div>
+        </div>
+
+        <!-- المهارات -->
+        <h2 class="section-title">المهارات</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>المهارات الشخصية</h3>
+                <ul class="skills-list">
+                    <li>التكيف التام لقيادة الفريق والعمل ضمنه</li>
+                    <li>التمتع بقدرات عالية في بناء العلاقات الاجتماعية البناءة</li>
+                    <li>القدرة على المناقشة والتحدث بجرأة وإقناع الآخرين</li>
+                    <li>القدرة على تحمل ضغط العمل وتحقيق الأهداف</li>
+                    <li>المهارات القيادية والإدارية المتقدمة</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>المهارات التقنية</h3>
+                <ul class="skills-list">
+                    <li>إجادة استخدام برامج Microsoft Office المتقدمة</li>
+                    <li>القدرة على استخدام الأنظمة المحاسبية الإلكترونية</li>
+                    <li>مهارات متقدمة في إدارة الملفات والسجلات</li>
+                    <li>إجادة استخدام أنظمة الاتصالات الحديثة</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- الهوايات -->
+        <h2 class="section-title">الهوايات</h2>
+        <div class="hobbies-container">
+            <div class="hobby-item">
+                <i class="fas fa-futbol"></i>
+                <span>كرة القدم والرياضة</span>
+            </div>
+            <div class="hobby-item">
+                <i class="fas fa-users"></i>
+                <span>العمل التطوعي</span>
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات المحسنة -->
+        <div class="cv-actions">
+            <a href="#" class="action-btn" id="downloadCV">
+                <i class="fas fa-download"></i>
+                تحميل السيرة الذاتية
+            </a>
+            <a href="/Contact" class="action-btn outline">
+                <i class="fas fa-envelope"></i>
+                تواصل معي
+            </a>
+            <a href="tel:+967770355833" class="action-btn outline">
+                <i class="fas fa-phone"></i>
+                اتصل بي الآن
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // تأثيرات تفاعلية محسنة
+    document.addEventListener('DOMContentLoaded', function() {
+        // تأثير تحميل السيرة الذاتية
+        document.getElementById('downloadCV').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // تأثير تحميل
+            const btn = this;
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحميل...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> تم التحميل!';
+                btn.style.background = 'var(--primary-green)';
+
+                // إنشاء رابط تحميل وهمي (في التطبيق الحقيقي سيكون رابط حقيقي)
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'السيرة الذاتية - أسعد سالم علي مهيدي.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                }, 2000);
+            }, 1500);
+        });
+
+        // تأثيرات التمرير السلس
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // تطبيق تأثيرات الظهور على العناصر
+        document.querySelectorAll('.info-item, .qualification-item, .certificate-item, .skill-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // تأثير الصورة عند التمرير
+        const profileImg = document.querySelector('.profile-img');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            profileImg.style.transform = `translateY(${rate}px) scale(${1 + scrolled * 0.0005})`;
+        });
+    });
+
+    // معالجة الصور المعطورة بشكل أفضل
+    document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', function() {
+            this.style.display = 'none';
+            const parent = this.parentElement;
+            parent.classList.add('fallback');
+            parent.innerHTML = '<i class="fas fa-user-graduate"></i>';
+            parent.style.background = 'linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%)';
+            parent.style.color = 'var(--white)';
+        });
+    });
+</script>

@@ -1,0 +1,1283 @@
+﻿@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+    ViewData["Title"] = "إدارة نظام النتائج";
+}
+
+<style>
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* الهيدر */
+    .header {
+        background: var(--white);
+        padding: 0 30px;
+        height: var(--header-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .page-title h1 {
+        color: var(--primary-green);
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        padding: 8px 15px;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        background: var(--accent-green);
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-weight: bold;
+    }
+
+    .user-info {
+        text-align: right;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: var(--black);
+    }
+
+    .user-role {
+        font-size: 12px;
+        color: var(--dark-gray);
+    }
+
+    /* بطاقات الإدارة */
+    .management-section {
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        color: var(--primary-green);
+        margin-bottom: 25px;
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-right: 10px;
+    }
+
+        .section-title i {
+            font-size: 28px;
+        }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .management-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        border-top: 5px solid var(--medium-green);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .management-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        }
+
+        .management-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .card-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        box-shadow: 0 8px 20px rgba(26, 93, 26, 0.3);
+    }
+
+    .card-title {
+        color: var(--primary-green);
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .card-subtitle {
+        color: var(--dark-gray);
+        font-size: 14px;
+    }
+
+    .card-content {
+        margin-bottom: 25px;
+    }
+
+    .card-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: var(--accent-green);
+        border-radius: 10px;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-green);
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        color: var(--dark-gray);
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-green);
+        color: var(--primary-green);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+    }
+
+        .action-btn:hover {
+            background: var(--medium-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.primary {
+            background: var(--medium-green);
+            color: var(--white);
+        }
+
+            .action-btn.primary:hover {
+                background: var(--primary-green);
+            }
+
+        .action-btn.danger {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+            .action-btn.danger:hover {
+                background: #f44336;
+                color: white;
+            }
+
+    /* التبويبات */
+    .tabs-container {
+        background: var(--white);
+        border-radius: 15px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .tabs-header {
+        display: flex;
+        background: var(--accent-green);
+        border-bottom: 1px solid #e0e0e0;
+        overflow-x: auto;
+    }
+
+    .tab-btn {
+        padding: 18px 25px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--dark-gray);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--primary-green);
+            border-bottom: 3px solid var(--medium-green);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--primary-green);
+        }
+
+    .tab-content {
+        display: none;
+        padding: 30px;
+        animation: fadeIn 0.5s ease;
+    }
+
+        .tab-content.active {
+            display: block;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* نماذج الإدخال */
+    .form-container {
+        background: var(--accent-green);
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark-gray);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: var(--white);
+    }
+
+        .form-control:focus {
+            border-color: var(--medium-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 139, 46, 0.2);
+        }
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    /* رفع الملفات */
+    .file-upload-area {
+        border: 2px dashed var(--medium-green);
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        background: rgba(76, 175, 80, 0.05);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+
+        .file-upload-area:hover {
+            background: rgba(76, 175, 80, 0.1);
+            border-color: var(--primary-green);
+        }
+
+        .file-upload-area i {
+            font-size: 48px;
+            color: var(--medium-green);
+            margin-bottom: 15px;
+        }
+
+    .file-upload-text {
+        color: var(--dark-gray);
+        margin-bottom: 15px;
+    }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-info {
+        background: var(--white);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        display: none;
+    }
+
+        .file-info.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+    /* الجداول */
+    .table-responsive {
+        overflow-x: auto;
+        margin-top: 20px;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+        .modern-table th {
+            background: var(--accent-green);
+            padding: 15px 12px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--medium-green);
+            white-space: nowrap;
+        }
+
+        .modern-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .modern-table tr:hover td {
+            background: var(--accent-green);
+        }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-success {
+        background: #e8f5e9;
+        color: var(--light-green);
+    }
+
+    .status-warning {
+        background: #fff3e0;
+        color: #ff9800;
+    }
+
+    .status-danger {
+        background: #ffebee;
+        color: #f44336;
+    }
+
+    .status-info {
+        background: #e3f2fd;
+        color: #2196f3;
+    }
+
+    /* نتائج الطلاب */
+    .grade-excellent {
+        color: #2e7d32;
+        font-weight: 700;
+    }
+
+    .grade-very-good {
+        color: #4caf50;
+        font-weight: 700;
+    }
+
+    .grade-good {
+        color: #8bc34a;
+        font-weight: 700;
+    }
+
+    .grade-pass {
+        color: #ff9800;
+        font-weight: 700;
+    }
+
+    .grade-fail {
+        color: #f44336;
+        font-weight: 700;
+    }
+
+    /* التحذيرات */
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: none;
+    }
+
+    .alert-warning {
+        background: #fff3e0;
+        color: #e65100;
+        border: 1px solid #ffcc80;
+    }
+
+    .alert-danger {
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #ffcdd2;
+    }
+
+    .alert-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #c8e6c9;
+    }
+
+    /* التجاوبية */
+    @@media (max-width: 768px) {
+        .header {
+            padding: 0 20px;
+            flex-direction: column;
+            height: auto;
+            padding: 15px;
+            gap: 15px;
+        }
+
+        .cards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .management-card {
+            padding: 20px;
+        }
+
+        .card-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .card-actions {
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+        }
+
+        .tabs-header {
+            flex-direction: column;
+        }
+
+        .tab-btn {
+            justify-content: center;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .section-title {
+            font-size: 20px;
+        }
+
+        .card-stats {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+</style>
+
+<div class="container">
+    <!-- تبويبات إدارة النتائج -->
+    <div class="tabs-container">
+        <div class="tabs-header">
+            <button class="tab-btn active" data-tab="upload-results">
+                <i class="fas fa-file-upload"></i>
+                رفع ملفات النتائج
+            </button>
+            <button class="tab-btn" data-tab="view-results">
+                <i class="fas fa-eye"></i>
+                عرض النتائج
+            </button>
+            <button class="tab-btn" data-tab="manage-results">
+                <i class="fas fa-cog"></i>
+                إدارة النتائج
+            </button>
+            <button class="tab-btn" data-tab="reports">
+                <i class="fas fa-chart-bar"></i>
+                التقارير والإحصائيات
+            </button>
+        </div>
+
+        <!-- محتوى التبويب: رفع ملفات النتائج -->
+        <div class="tab-content active" id="upload-results-tab">
+            <div class="management-section">
+                <h2 class="section-title">
+                    <i class="fas fa-file-upload"></i>
+                    رفع ملفات النتائج
+                </h2>
+
+                <!-- نموذج رفع الملف -->
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">المستوى الدراسي</label>
+                            <select class="form-control" id="academicLevel">
+                                <option value="">-- اختر المستوى --</option>
+                                <option value="level1">المستوى الأول</option>
+                                <option value="level2">المستوى الثاني</option>
+                                <option value="level3">المستوى الثالث</option>
+                                <option value="level4">المستوى الرابع</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">التخصص</label>
+                            <select class="form-control" id="specialization">
+                                <option value="">-- اختر التخصص --</option>
+                                <option value="cs">علوم الحاسب</option>
+                                <option value="it">تقنية المعلومات</option>
+                                <option value="is">نظم المعلومات</option>
+                                <option value="se">هندسة البرمجيات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الفصل الدراسي</label>
+                            <select class="form-control" id="semester">
+                                <option value="">-- اختر الفصل --</option>
+                                <option value="semester1">الفصل الأول</option>
+                                <option value="semester2">الفصل الثاني</option>
+                                <option value="summer">الفصل الصيفي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- منطقة رفع الملف -->
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <i class="fas fa-file-excel"></i>
+                        <h3 class="file-upload-text">انقر لرفع ملف Excel أو اسحب الملف هنا</h3>
+                        <p class="file-upload-text">يجب أن يكون الملف بصيغة XLSX أو XLS</p>
+                        <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls">
+                        <button class="action-btn primary">
+                            <i class="fas fa-upload"></i>
+                            اختر ملف Excel
+                        </button>
+                    </div>
+
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-details">
+                            <strong>اسم الملف:</strong> <span id="fileName">--</span><br>
+                            <strong>الحجم:</strong> <span id="fileSize">--</span><br>
+                            <strong>النوع:</strong> <span id="fileType">--</span>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button class="action-btn primary" id="uploadBtn" disabled>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            رفع النتائج
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-download"></i>
+                            تحميل النموذج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- سجل رفع الملفات -->
+                <div class="table-responsive">
+                    <h3 style="color: var(--primary-green); margin: 25px 0 15px 0;">سجل رفع الملفات</h3>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الملف</th>
+                                <th>المستوى</th>
+                                <th>التخصص</th>
+                                <th>الفصل</th>
+                                <th>تاريخ الرفع</th>
+                                <th>الحالة</th>
+                                <th>عدد السجلات</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>results_level1_cs_semester1.xlsx</td>
+                                <td>المستوى الأول</td>
+                                <td>علوم الحاسب</td>
+                                <td>الفصل الأول</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge status-success">مكتمل</span></td>
+                                <td>45</td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="action-btn danger" style="padding: 5px 10px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>results_level2_it_semester2.xlsx</td>
+                                <td>المستوى الثاني</td>
+                                <td>تقنية المعلومات</td>
+                                <td>الفصل الثاني</td>
+                                <td>2024-01-14</td>
+                                <td><span class="status-badge status-success">مكتمل</span></td>
+                                <td>38</td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="action-btn danger" style="padding: 5px 10px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>results_level3_is_summer.xlsx</td>
+                                <td>المستوى الثالث</td>
+                                <td>نظم المعلومات</td>
+                                <td>الفصل الصيفي</td>
+                                <td>2024-01-10</td>
+                                <td><span class="status-badge status-warning">قيد المعالجة</span></td>
+                                <td>--</td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="action-btn danger" style="padding: 5px 10px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى التبويب: عرض النتائج -->
+        <div class="tab-content" id="view-results-tab">
+            <div class="management-section">
+                <h2 class="section-title">
+                    <i class="fas fa-eye"></i>
+                    عرض النتائج
+                </h2>
+
+                <!-- فلترة النتائج -->
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">المستوى الدراسي</label>
+                            <select class="form-control" id="filterLevel">
+                                <option value="">جميع المستويات</option>
+                                <option value="level1">المستوى الأول</option>
+                                <option value="level2">المستوى الثاني</option>
+                                <option value="level3">المستوى الثالث</option>
+                                <option value="level4">المستوى الرابع</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">التخصص</label>
+                            <select class="form-control" id="filterSpecialization">
+                                <option value="">جميع التخصصات</option>
+                                <option value="cs">علوم الحاسب</option>
+                                <option value="it">تقنية المعلومات</option>
+                                <option value="is">نظم المعلومات</option>
+                                <option value="se">هندسة البرمجيات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الفصل الدراسي</label>
+                            <select class="form-control" id="filterSemester">
+                                <option value="">جميع الفصول</option>
+                                <option value="semester1">الفصل الأول</option>
+                                <option value="semester2">الفصل الثاني</option>
+                                <option value="summer">الفصل الصيفي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-btn primary">
+                            <i class="fas fa-search"></i>
+                            بحث
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-print"></i>
+                            طباعة
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-file-export"></i>
+                            تصدير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- جدول النتائج -->
+                <div class="table-responsive">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطالب</th>
+                                <th>اسم الطالب</th>
+                                <th>المستوى</th>
+                                <th>التخصص</th>
+                                <th>المادة</th>
+                                <th>الدرجة</th>
+                                <th>التقدير</th>
+                                <th>المعدل</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024001</td>
+                                <td>محمد أحمد</td>
+                                <td>المستوى الأول</td>
+                                <td>علوم الحاسب</td>
+                                <td>مقدمة في البرمجة</td>
+                                <td>95</td>
+                                <td class="grade-excellent">ممتاز</td>
+                                <td>4.8</td>
+                                <td><span class="status-badge status-success">ناجح</span></td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024002</td>
+                                <td>فاطمة علي</td>
+                                <td>المستوى الأول</td>
+                                <td>علوم الحاسب</td>
+                                <td>مقدمة في البرمجة</td>
+                                <td>78</td>
+                                <td class="grade-very-good">جيد جداً</td>
+                                <td>3.8</td>
+                                <td><span class="status-badge status-success">ناجح</span></td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024003</td>
+                                <td>خالد سعيد</td>
+                                <td>المستوى الأول</td>
+                                <td>علوم الحاسب</td>
+                                <td>مقدمة في البرمجة</td>
+                                <td>45</td>
+                                <td class="grade-fail">راسب</td>
+                                <td>1.2</td>
+                                <td><span class="status-badge status-danger">راسب</span></td>
+                                <td>
+                                    <button class="action-btn" style="padding: 5px 10px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى التبويب: إدارة النتائج -->
+        <div class="tab-content" id="manage-results-tab">
+            <div class="management-section">
+                <h2 class="section-title">
+                    <i class="fas fa-cog"></i>
+                    إدارة النتائج
+                </h2>
+
+                <div class="cards-grid">
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-trash-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">حذف النتائج</h3>
+                                <p class="card-subtitle">حذف شامل أو جزئي</p>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>حذف النتائج حسب المستوى، التخصص، أو الفصل الدراسي.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn danger" onclick="showDeleteModal('level')">
+                                <i class="fas fa-trash"></i>
+                                حذف حسب المستوى
+                            </button>
+                            <button class="action-btn danger" onclick="showDeleteModal('all')">
+                                <i class="fas fa-broom"></i>
+                                حذف كامل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">تحديث النتائج</h3>
+                                <p class="card-subtitle">مراجعة وتحديث</p>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">بحاجة تحديث</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">طلبات تعديل</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-edit"></i>
+                                مراجعة النتائج
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">نسخ احتياطي</h3>
+                                <p class="card-subtitle">النسخ والاستعادة</p>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>إنشاء نسخة احتياطية من قاعدة بيانات النتائج واستعادتها عند الحاجة.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                نسخ احتياطي
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-upload"></i>
+                                استعادة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إحصائيات قاعدة البيانات -->
+                <div class="table-responsive">
+                    <h3 style="color: var(--primary-green); margin: 25px 0 15px 0;">إحصائيات قاعدة البيانات</h3>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>المستوى</th>
+                                <th>التخصص</th>
+                                <th>عدد الطلاب</th>
+                                <th>عدد المواد</th>
+                                <th>آخر تحديث</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>المستوى الأول</td>
+                                <td>علوم الحاسب</td>
+                                <td>45</td>
+                                <td>8</td>
+                                <td>2024-01-15</td>
+                                <td><span class="status-badge status-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>المستوى الثاني</td>
+                                <td>تقنية المعلومات</td>
+                                <td>38</td>
+                                <td>7</td>
+                                <td>2024-01-14</td>
+                                <td><span class="status-badge status-success">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>المستوى الثالث</td>
+                                <td>نظم المعلومات</td>
+                                <td>42</td>
+                                <td>6</td>
+                                <td>2024-01-10</td>
+                                <td><span class="status-badge status-warning">قيد التحديث</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى التبويب: التقارير والإحصائيات -->
+        <div class="tab-content" id="reports-tab">
+            <div class="management-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-bar"></i>
+                    التقارير والإحصائيات
+                </h2>
+
+                <div class="cards-grid">
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">إحصائيات النجاح</h3>
+                                <p class="card-subtitle">نسب النجاح والرسوب</p>
+                            </div>
+                        </div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">نسبة النجاح</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15%</span>
+                                <span class="stat-label">نسبة الرسوب</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-chart-bar"></i>
+                                عرض التقرير
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">الأوائل</h3>
+                                <p class="card-subtitle">الطلاب المتفوقين</p>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>قائمة بالطلاب الحاصلين على أعلى المعدلات في كل مستوى.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-list"></i>
+                                عرض الأوائل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h3 class="card-title">تقارير مفصلة</h3>
+                                <p class="card-subtitle">تقارير قابلة للطباعة</p>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p>إنشاء تقارير مفصلة بصيغة PDF للنتائج والإحصائيات.</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-file-pdf"></i>
+                                إنشاء تقرير
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة حذف النتائج -->
+<div id="deleteModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; text-align: center;">
+        <h3 style="color: #f44336; margin-bottom: 20px;"><i class="fas fa-exclamation-triangle"></i> تأكيد الحذف</h3>
+        <p id="deleteMessage" style="margin-bottom: 25px; color: var(--dark-gray);">هل أنت متأكد من أنك تريد حذف النتائج؟</p>
+        <div class="card-actions">
+            <button class="action-btn danger" onclick="confirmDelete()">
+                <i class="fas fa-trash"></i>
+                نعم، احذف
+            </button>
+            <button class="action-btn" onclick="closeDeleteModal()">
+                <i class="fas fa-times"></i>
+                إلغاء
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // إدارة التبويبات
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة النشاط من جميع الأزرار والمحتويات
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // إضافة النشاط للعنصر المحدد
+                button.classList.add('active');
+
+                // إظهار المحتوى المناسب
+                const tabId = button.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // تأثيرات الظهور للبطاقات
+        const cards = document.querySelectorAll('.management-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease, transform 0.6s ease ${index * 0.1}s`;
+
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // إدارة رفع الملفات
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const uploadBtn = document.getElementById('uploadBtn');
+
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.background = 'rgba(76, 175, 80, 0.15)';
+            fileUploadArea.style.borderColor = 'var(--primary-green)';
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.style.background = 'rgba(76, 175, 80, 0.05)';
+            fileUploadArea.style.borderColor = 'var(--medium-green)';
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.background = 'rgba(76, 175, 80, 0.05)';
+            fileUploadArea.style.borderColor = 'var(--medium-green)';
+
+            if (e.dataTransfer.files.length) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (file.type === 'application/vnd.ms-excel' ||
+                file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(2) + ' KB';
+                document.getElementById('fileType').textContent = file.type;
+
+                fileInfo.classList.add('active');
+                uploadBtn.disabled = false;
+
+                // التحقق من أن جميع الحقول مملوءة
+                const academicLevel = document.getElementById('academicLevel').value;
+                const specialization = document.getElementById('specialization').value;
+                const semester = document.getElementById('semester').value;
+
+                if (!academicLevel || !specialization || !semester) {
+                    showAlert('warning', 'يرجى ملء جميع الحقول (المستوى، التخصص، الفصل) قبل رفع الملف.');
+                }
+            } else {
+                showAlert('danger', 'يرجى اختيار ملف Excel صالح (XLSX أو XLS)');
+            }
+        }
+
+        uploadBtn.addEventListener('click', () => {
+            const academicLevel = document.getElementById('academicLevel').value;
+            const specialization = document.getElementById('specialization').value;
+            const semester = document.getElementById('semester').value;
+
+            if (!academicLevel || !specialization || !semester) {
+                showAlert('danger', 'يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            // محاكاة عملية الرفع
+            showAlert('info', 'جاري رفع ومعالجة الملف...');
+            uploadBtn.disabled = true;
+
+            setTimeout(() => {
+                showAlert('success', 'تم رفع الملف ومعالجة النتائج بنجاح!');
+                uploadBtn.disabled = false;
+
+                // إعادة تعيين النموذج
+                fileInput.value = '';
+                fileInfo.classList.remove('active');
+                document.getElementById('academicLevel').value = '';
+                document.getElementById('specialization').value = '';
+                document.getElementById('semester').value = '';
+            }, 3000);
+        });
+    });
+
+    // وظائف إضافية
+    function showAlert(type, message) {
+        // في التطبيق الحقيقي، هنا سيتم عرض رسالة تنبيه
+        alert(message);
+    }
+
+    function showDeleteModal(type) {
+        const modal = document.getElementById('deleteModal');
+        const message = document.getElementById('deleteMessage');
+
+        if (type === 'all') {
+            message.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #f44336;"></i> <strong>تحذير:</strong> هذا الإجراء سيحذف جميع النتائج من قاعدة البيانات ولا يمكن التراجع عنه. هل أنت متأكد؟';
+        } else {
+            message.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #ff9800;"></i> هل تريد حذف نتائج المستوى المحدد؟';
+        }
+
+        modal.style.display = 'flex';
+        modal.deleteType = type;
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+    }
+
+    function confirmDelete() {
+        const modal = document.getElementById('deleteModal');
+        const type = modal.deleteType;
+
+        if (type === 'all') {
+            showAlert('warning', 'جاري حذف جميع النتائج...');
+            // في التطبيق الحقيقي، هنا سيتم استدعاء API لحذف جميع النتائج
+        } else {
+            showAlert('warning', 'جاري حذف نتائج المستوى المحدد...');
+            // في التطبيق الحقيقي، هنا سيتم استدعاء API لحذف النتائج حسب المستوى
+        }
+
+        setTimeout(() => {
+            showAlert('success', 'تم الحذف بنجاح');
+            closeDeleteModal();
+        }, 2000);
+    }
+
+    // البحث والتصفية
+    function filterResults() {
+        const level = document.getElementById('filterLevel').value;
+        const specialization = document.getElementById('filterSpecialization').value;
+        const semester = document.getElementById('filterSemester').value;
+
+        showAlert('info', `جاري البحث عن النتائج - المستوى: ${level || 'الكل'}, التخصص: ${specialization || 'الكل'}, الفصل: ${semester || 'الكل'}`);
+
+        // في التطبيق الحقيقي، هنا سيتم إرسال طلب AJAX للبحث
+    }
+</script>

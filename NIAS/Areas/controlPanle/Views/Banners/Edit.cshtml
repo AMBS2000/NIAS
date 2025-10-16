@@ -1,0 +1,885 @@
+﻿@model NIAS.Models.Banner
+
+@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+    ViewData["Title"] = "تعديل البانر";
+}
+<style>
+    .edit-banner-section {
+        padding: 20px;
+    }
+
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .form-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+        color: white;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+    .modern-form {
+        padding: 30px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .form-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        color: #1a5d1a;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e8f5e9;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #37474f;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+        .form-control:focus {
+            border-color: #2e8b2e;
+            box-shadow: 0 0 0 3px rgba(46, 139, 46, 0.1);
+            outline: none;
+        }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    /* عداد الأحرف */
+    .char-count {
+        text-align: left;
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* تعليمات الإدخال */
+    .input-help {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    /* رفع الصورة */
+    .image-upload-container {
+        text-align: center;
+    }
+
+    .image-preview {
+        width: 100%;
+        height: 200px;
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: #fafafa;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+        .image-preview:hover {
+            border-color: #2e8b2e;
+        }
+
+        .image-preview i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .image-preview span {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .image-preview.has-image {
+            border-style: solid;
+        }
+
+            .image-preview.has-image i,
+            .image-preview.has-image span {
+                display: none;
+            }
+
+    .file-input {
+        display: none;
+    }
+
+    .image-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .file-input-label {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #2e8b2e;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+        .file-input-label:hover {
+            background: #1a5d1a;
+            transform: translateY(-2px);
+        }
+
+    .remove-image-btn {
+        padding: 10px 20px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .remove-image-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+    .image-help {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* زر التفعيل */
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 5px;
+    }
+
+    .form-checkbox {
+        display: none;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #37474f;
+    }
+
+    .checkbox-custom {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .form-checkbox:checked + .checkbox-label .checkbox-custom {
+        background: #2e8b2e;
+        border-color: #2e8b2e;
+    }
+
+        .form-checkbox:checked + .checkbox-label .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .checkbox-help {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* مربع معلومات النظام */
+    .info-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+    .info-label {
+        font-weight: 600;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        color: #333;
+        font-size: 0.9rem;
+        font-family: monospace;
+    }
+
+    .status-active, .status-inactive {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-inactive {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    /* قسم المعاينة */
+    .preview-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+    }
+
+        .preview-section h4 {
+            color: #1a5d1a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+    /* أزرار الإجراءات */
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        padding-top: 25px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .submit-btn {
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 93, 26, 0.3);
+        }
+
+    .cancel-btn {
+        padding: 14px 30px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .cancel-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+    .preview-btn {
+        padding: 14px 20px;
+        background: #e3f2fd;
+        color: #0d47a1;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .preview-btn:hover {
+            background: #bbdefb;
+            transform: translateY(-2px);
+        }
+
+    /* التحقق من الصحة */
+    .validation-summary {
+        background: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border: 1px solid #ffcdd2;
+    }
+
+    .validation-message {
+        color: #c62828;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    /* التجاوبية */
+    @@media (max-width: 992px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .modern-form {
+            padding: 20px;
+        }
+
+        .form-header {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .submit-btn,
+        .cancel-btn,
+        .preview-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .image-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<div class="form-card">
+    <div class="form-header">
+        <h2 class="form-title">
+            <i class="fas fa-edit"></i>
+            تعديل البانر
+        </h2>
+        <a asp-action="Index" class="back-btn">
+            <i class="fas fa-arrow-right"></i> العودة إلى القائمة
+        </a>
+    </div>
+
+    <form asp-action="Edit" class="modern-form" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="CreatedAt" />
+        <input type="hidden" asp-for="UpdatedAt" />
+
+        <div class="form-grid">
+            <!-- المعلومات الأساسية -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    المعلومات الأساسية
+                </h3>
+
+                <div class="form-group">
+                    <label asp-for="Title" class="form-label">عنوان البانر</label>
+                    <input asp-for="Title" class="form-control" placeholder="أدخل عنوان البانر..." />
+                    <span asp-validation-for="Title" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ShortDescription" class="form-label">الوصف المختصر</label>
+                    <textarea asp-for="ShortDescription" class="form-control" placeholder="أدخل وصفاً مختصراً للبانر..." rows="3">@Model.ShortDescription</textarea>
+                    <span asp-validation-for="ShortDescription" class="validation-message"></span>
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 200 حرف
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DisplayOrder" class="form-label">ترتيب العرض</label>
+                    <input asp-for="DisplayOrder" type="number" class="form-control" min="1" max="100" />
+                    <span asp-validation-for="DisplayOrder" class="validation-message"></span>
+                    <div class="input-help">رقم يحدد ترتيب ظهور البانر (1 للأول، 2 للثاني، إلخ)</div>
+                </div>
+            </div>
+
+            <!-- الصورة والإعدادات -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-image"></i>
+                    الصورة والإعدادات
+                </h3>
+
+                <div class="form-group">
+                    <label class="form-label">صورة البانر</label>
+                    <div class="image-upload-container">
+                        <div class="image-preview @(!string.IsNullOrEmpty(Model.ImagePath) ? "has-image" : "")"
+                             id="imagePreview"
+                             style="@(!string.IsNullOrEmpty(Model.ImagePath) ? $"background-image: url('{Model.ImagePath}')" : "")">
+                            @if (string.IsNullOrEmpty(Model.ImagePath))
+                            {
+                                <i class="fas fa-image"></i>
+                                <span>سيظهر معاينة الصورة هنا</span>
+                            }
+                        </div>
+                        <input type="file" id="imageInput" name="imageFile" accept="image/*" class="file-input" />
+                        <input type="hidden" asp-for="ImagePath" id="imagePath" />
+
+                        <div class="image-actions">
+                            <label for="imageInput" class="file-input-label">
+                                <i class="fas fa-upload"></i>
+                                @(string.IsNullOrEmpty(Model.ImagePath) ? "اختر صورة" : "تغيير الصورة")
+                            </label>
+                            @if (!string.IsNullOrEmpty(Model.ImagePath))
+                            {
+                                <button type="button" class="remove-image-btn" onclick="removeImage()">
+                                    <i class="fas fa-trash"></i>
+                                    إزالة الصورة
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <span asp-validation-for="ImagePath" class="validation-message"></span>
+                    <div class="image-help">
+                        <i class="fas fa-info-circle"></i>
+                        الأبعاد الموصى بها: 1920 × 600 بكسل (بنسبة 16:5)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="PublishDate" class="form-label">تاريخ النشر</label>
+                    <input asp-for="PublishDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="PublishDate" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input class="form-checkbox" asp-for="IsActive" />
+                        <label class="checkbox-label" asp-for="IsActive">
+                            <span class="checkbox-custom"></span>
+                            نشط
+                        </label>
+                    </div>
+                    <span class="checkbox-help">سيظهر البانر للزوار عند تفعيل هذا الخيار</span>
+                </div>
+            </div>
+
+            <!-- معلومات النظام -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-cog"></i>
+                    معلومات النظام
+                </h3>
+
+                <div class="info-box">
+                    <div class="info-item">
+                        <span class="info-label">رقم المعرف:</span>
+                        <span class="info-value">@Model.Id</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">تاريخ الإضافة:</span>
+                        <span class="info-value">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">آخر تحديث:</span>
+                        <span class="info-value">@Model.UpdatedAt.ToString("yyyy/MM/dd HH:mm")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">الحالة الحالية:</span>
+                        <span class="info-value">
+                            @if (Model.IsActive)
+                            {
+                                <span class="status-active">نشط</span>
+                            }
+                            else
+                            {
+                                <span class="status-inactive">غير نشط</span>
+                            }
+                        </span>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <h4>
+                        <i class="fas fa-eye"></i>
+                        معاينة سريعة
+                    </h4>
+                    <button type="button" class="preview-btn" onclick="previewBanner()">
+                        <i class="fas fa-external-link-alt"></i>
+                        معاينة البانر
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-save"></i>
+                حفظ التعديلات
+            </button>
+            <a asp-action="Index" class="cancel-btn">
+                <i class="fas fa-times"></i>
+                إلغاء
+            </a>
+            <button type="button" class="preview-btn" onclick="previewChanges()">
+                <i class="fas fa-desktop"></i>
+                معاينة التغييرات
+            </button>
+        </div>
+    </form>
+</div>
+
+
+
+@section Scripts4 {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عداد الأحرف للوصف المختصر
+            const shortDescription = document.getElementById('ShortDescription');
+            const charCount = document.getElementById('charCount');
+
+            function updateCharCount() {
+                const length = shortDescription.value.length;
+                charCount.textContent = length;
+
+                if (length > 200) {
+                    charCount.style.color = '#dc3545';
+                    shortDescription.style.borderColor = '#dc3545';
+                } else {
+                    charCount.style.color = '#666';
+                    shortDescription.style.borderColor = '#e0e0e0';
+                }
+            }
+
+            shortDescription.addEventListener('input', updateCharCount);
+            updateCharCount(); // التهيئة الأولية
+
+            // معاينة الصورة
+            const imageInput = document.getElementById('imageInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const imagePath = document.getElementById('imagePath');
+
+            imageInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    // التحقق من نوع الملف
+                    if (!file.type.match('image.*')) {
+                        alert('الرجاء اختيار ملف صورة فقط');
+                        this.value = '';
+                        return;
+                    }
+
+                    // التحقق من حجم الملف (5MB كحد أقصى)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('حجم الصورة يجب أن يكون أقل من 5 ميجابايت');
+                        this.value = '';
+                        return;
+                    }
+
+                    const reader = new FileReader();
+
+                    reader.addEventListener('load', function() {
+                        imagePreview.style.backgroundImage = `url(${this.result})`;
+                        imagePreview.classList.add('has-image');
+
+                        // حفظ اسم الملف في الحقل المخفي
+                        const timestamp = new Date().getTime();
+                        const fileName = `banner_${timestamp}_${file.name}`;
+                        imagePath.value = fileName;
+                    });
+
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // دالة إزالة الصورة
+            window.removeImage = function() {
+                if (confirm('هل أنت متأكد من رغبتك في إزالة الصورة؟')) {
+                    imagePreview.style.backgroundImage = '';
+                    imagePreview.classList.remove('has-image');
+                    imagePath.value = '';
+                    imageInput.value = '';
+                }
+            };
+
+            // دالة معاينة البانر
+            window.previewBanner = function() {
+                const title = document.getElementById('Title').value;
+                const description = document.getElementById('ShortDescription').value;
+                const imageUrl = imagePreview.style.backgroundImage.slice(4, -1).replace(/"/g, "");
+
+                const previewWindow = window.open('', '_blank');
+                previewWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html dir="rtl">
+                    <head>
+                        <title>معاينة البانر</title>
+                        <style>
+                            body {
+                                margin: 0;
+                                padding: 0;
+                                font-family: 'Tajawal', sans-serif;
+                            }
+                            .banner-preview {
+                                width: 100%;
+                                height: 300px;
+                                background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: white;
+                                text-align: center;
+                                position: relative;
+                                overflow: hidden;
+                            }
+                            .banner-content {
+                                z-index: 2;
+                                padding: 20px;
+                            }
+                            .banner-title {
+                                font-size: 2.5rem;
+                                margin-bottom: 15px;
+                                font-weight: 700;
+                            }
+                            .banner-description {
+                                font-size: 1.2rem;
+                                opacity: 0.9;
+                            }
+                            .banner-image {
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                                z-index: 1;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="banner-preview">
+                            ${imageUrl && imageUrl !== 'none' ? `<img src="${imageUrl}" class="banner-image" alt="${title}">` : ''}
+                            <div class="banner-content">
+                                <h1 class="banner-title">${title || 'عنوان البانر'}</h1>
+                                <p class="banner-description">${description || 'وصف البانر المختصر'}</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                previewWindow.document.close();
+            };
+
+            // دالة معاينة التغييرات
+            window.previewChanges = function() {
+                const formData = new FormData(document.querySelector('form'));
+                const previewWindow = window.open('', '_blank');
+
+                previewWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html dir="rtl">
+                    <head>
+                        <title>معاينة التغييرات</title>
+                        <style>
+                            body {
+                                font-family: 'Tajawal', sans-serif;
+                                padding: 20px;
+                                line-height: 1.6;
+                                max-width: 800px;
+                                margin: 0 auto;
+                            }
+                            .preview-header {
+                                background: #f8f9fa;
+                                padding: 20px;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                            }
+                            .changes-list {
+                                background: white;
+                                border: 1px solid #e0e0e0;
+                                border-radius: 8px;
+                                padding: 20px;
+                            }
+                            .change-item {
+                                padding: 10px 0;
+                                border-bottom: 1px solid #f0f0f0;
+                            }
+                            .change-item:last-child {
+                                border-bottom: none;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="preview-header">
+                            <h2>معاينة التغييرات</h2>
+                            <p>هذه معاينة للتغييرات التي قمت بها. لن يتم حفظ التغييرات حتى تضغط على زر "حفظ".</p>
+                        </div>
+                        <div class="changes-list">
+                            <h3>التغييرات المطلوبة:</h3>
+                            <div class="change-item">
+                                <strong>العنوان:</strong> ${document.getElementById('Title').value}
+                            </div>
+                            <div class="change-item">
+                                <strong>الوصف:</strong> ${document.getElementById('ShortDescription').value}
+                            </div>
+                            <div class="change-item">
+                                <strong>ترتيب العرض:</strong> ${document.getElementById('DisplayOrder').value}
+                            </div>
+                            <div class="change-item">
+                                <strong>الحالة:</strong> ${document.getElementById('IsActive').checked ? 'نشط' : 'غير نشط'}
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                previewWindow.document.close();
+            };
+
+            // تحديث وقت التعديل تلقائياً
+            document.querySelector('form').addEventListener('submit', function() {
+                const now = new Date();
+                document.getElementById('UpdatedAt').value = now.toISOString();
+            });
+
+            // إضافة تأثيرات للعناصر
+            const formSections = document.querySelectorAll('.form-section');
+            formSections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+
+            // تأثير الظهور التدريجي
+            setTimeout(() => {
+                formSections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 300);
+        });
+    </script>
+}

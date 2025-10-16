@@ -1,0 +1,221 @@
+﻿@model IEnumerable<NIAS.Models.NewsEvent>
+
+@{
+    Layout = "~/Views/Shared/_controlPanle.cshtml";
+    ViewData["Title"] = "إدارة الأخبار والإعلانات";
+}
+<style>
+    .form-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #1a5d1a 0%, #2e8b2e 100%);
+        color: white;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .back-btn {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    .table-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        overflow: hidden;
+        padding: 1rem;
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 0.5rem;
+    }
+
+    .table-title {
+        font-size: 1.3rem;
+        color: #1a237e;
+        font-weight: 700;
+    }
+
+    .table-actions .action-btn {
+        background-color: #0d47a1;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .table-actions .action-btn:hover {
+            background-color: #1565c0;
+        }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .modern-table th, .modern-table td {
+            text-align: center;
+            padding: 0.7rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modern-table th {
+            background-color: #f5f7fa;
+            font-weight: bold;
+            color: #37474f;
+        }
+
+    .status-badge {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .status-active {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-inactive {
+        background-color: #ffebee;
+        color: #c62828;
+    }
+
+    .action-btn {
+        margin: 0 2px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        padding: 6px 10px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .edit-btn {
+        background: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .details-btn {
+        background: #ede7f6;
+        color: #4527a0;
+    }
+
+    .delete-btn {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+        .edit-btn:hover, .details-btn:hover, .delete-btn:hover {
+            opacity: 0.85;
+        }
+</style>
+<div class="table-card">
+    <!-- العنوان الرئيسي -->
+    <div class="form-header">
+        <h2 class="form-title">
+            <i class="fas fa-plus-circle"></i>
+            إدارة الأخبار والإعلانات
+        </h2>
+        <a asp-action="Index" class="back-btn">
+            <i class="fas fa-arrow-right"></i> العودة إلى القائمة
+        </a>
+    </div>
+    <!-- جدول العرض -->
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>العنوان</th>
+                <th>تاريخ النشر</th>
+                <th>الحالة</th>
+                <th>الصورة</th>
+                <th class="text-center">الإجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+
+                        <td>@item.PublishDate.ToString("yyyy/MM/dd")</td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="status-badge status-active">نشط</span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-inactive">غير نشط</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath"
+                                     alt="صورة الخبر"
+                                     style="width:65px;height:65px;border-radius:8px;object-fit:cover;border:1px solid #ddd;">
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn edit-btn">
+                                <i class="fas fa-edit"></i> تعديل
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="action-btn details-btn">
+                                <i class="fas fa-eye"></i> تفاصيل
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn delete-btn">
+                                <i class="fas fa-trash-alt"></i> حذف
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center" style="padding:20px;">لا توجد بيانات حالياً</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,781 @@
+﻿@model NIAS.ViewModels.HomeViewModel
+
+<style>
+    /* ===== شريط الأخبار المتحرك - تصميم احترافي ===== */
+    .section {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .marquee {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 18px 0;
+        position: relative;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-bottom: 3px solid var(--light-green);
+    }
+
+        .marquee::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent-green));
+            z-index: 2;
+        }
+
+        .marquee::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(270deg, transparent, var(--accent-green));
+            z-index: 2;
+        }
+
+    .marquee-content {
+        display: inline-block;
+        white-space: nowrap;
+        animation: marquee 30s linear infinite;
+        padding-right: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--primary-green);
+        position: relative;
+    }
+
+        .marquee-content::before {
+            content: '📢';
+            margin-left: 15px;
+            font-size: 18px;
+            animation: pulse 2s infinite;
+        }
+
+    .marquee:hover .marquee-content {
+        animation-play-state: paused;
+    }
+
+    /* أيقونة متحركة */
+    .news-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        background: var(--primary-green);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+        z-index: 3;
+        animation: bounce 2s infinite;
+        box-shadow: 0 4px 12px rgba(26, 93, 26, 0.3);
+    }
+
+    /* تأثيرات الحركة */
+    keyframes marquee {
+        0%
+
+    {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+
+    }
+
+    keyframes pulse {
+        0%, 100%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    }
+
+    keyframes bounce {
+        0%, 20%, 50%, 80%, 100%
+
+    {
+        transform: translateY(-50%) scale(1);
+    }
+
+    40% {
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    60% {
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    }
+
+    /* تحسينات للاستجابة */
+    @@media (max-width: 768px) {
+        .marquee
+
+    {
+        padding: 15px 0;
+    }
+
+    .marquee-content {
+        font-size: 14px;
+        animation: marquee 25s linear infinite;
+    }
+
+    .marquee::before,
+    .marquee::after {
+        width: 40px;
+    }
+
+    .news-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+        right: 15px;
+    }
+
+    }
+
+    @@media (max-width: 480px) {
+        .marquee
+
+    {
+        padding: 12px 0;
+    }
+
+    .marquee-content {
+        font-size: 13px;
+        animation: marquee 20s linear infinite;
+    }
+
+        .marquee-content::before {
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+    .news-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+        right: 10px;
+    }
+
+    }
+
+    /* نسخة بديلة بألوان متغيرة */
+    .marquee.alt-style {
+        background: linear-gradient(135deg, var(--accent-green) 0%, #e8f5e9 100%);
+        border-bottom: 3px solid var(--primary-green);
+    }
+
+        .marquee.alt-style .marquee-content {
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+            .marquee.alt-style .marquee-content::before {
+                content: '🔔';
+                color: var(--primary-green);
+            }
+
+        .marquee.alt-style .news-icon {
+            background: var(--medium-green);
+            color: var(--white);
+        }
+</style>
+<style>
+    /* قسم الفريق الإداري المحسن */
+    .team-section {
+        padding: 80px 0;
+        background: white;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .team-member {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+    .member-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 300px;
+    }
+
+    .member-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.3s ease;
+    }
+
+    .team-member:hover .member-image {
+        transform: scale(1.05);
+    }
+
+    .member-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(44, 90, 160, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .team-member:hover .member-overlay {
+        opacity: 1;
+    }
+
+    .member-contact {
+        display: flex;
+        gap: 15px;
+    }
+
+    .contact-link {
+        width: 45px;
+        height: 45px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1a5d1a;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .contact-link:hover {
+            background: #1a5d1a;
+            color: white;
+            transform: scale(1.1);
+        }
+
+    .member-info {
+        padding: 30px 25px;
+    }
+
+        .member-info h3 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+    .member-position {
+        color: #1a5d1a;
+        font-weight: 600;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    .member-bio {
+        color: #7f8c8d;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    /* التصميم المتجاوب */
+    @@media (max-width: 768px) {
+        .team-grid
+
+    {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .member-image-container {
+        height: 250px;
+    }
+
+    .member-info {
+        padding: 25px 20px;
+    }
+
+        .member-info h3 {
+            font-size: 1.3rem;
+        }
+
+    }
+
+    @@media (max-width: 480px) {
+        .team-grid
+
+    {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .member-image-container {
+        height: 220px;
+    }
+
+    }
+</style>
+<style>
+
+    /* الكاروسيل */
+    .hero-carousel {
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        overflow: hidden;
+    }
+
+    .carousel-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+    }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+
+    /* النص في المنتصف تمامًا */
+    .carousel-caption.center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: #fff;
+        z-index: 3;
+        animation: fadeInUp 1s ease forwards;
+        max-width: 700px;
+        padding: 0 20px;
+    }
+
+    .carousel-caption h2 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .carousel-caption p {
+        font-size: 1.2rem;
+        color: #f0f0f0;
+        line-height: 1.6;
+    }
+
+
+    /* حركة النص */
+    keyframes fadeInUp {
+        from
+
+    {
+        transform: translate(-50%, -40%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+
+    }
+
+    /* تجاوب */
+    @@media (max-width: 768px) {
+        .carousel-caption h2
+
+    {
+        font-size: 2rem;
+    }
+
+    .carousel-caption p {
+        font-size: 1rem;
+    }
+
+    
+</style>
+<!-- 🔹  شريط اخرالاخبار  -->
+<section class="section2">
+    <div class="marquee alt-style">
+        <div class="news-icon">📢</div>
+        <span class="marquee-content" data-news-line>
+            🌟 إعلان: ورشة عمل مجانية في البرمجة - 📚 مكتبة المعهد تطلق خدمة الاستعارة الإلكترونية - 💼 فرص تدريب متاحة للخريجين
+        </span>
+    </div>
+</section>
+<!-- 🔹 كـاروسيل احترافي يعرض بيانات الـ Banners -->
+<section class="hero-carousel">
+    @foreach (var (banner, index) in Model.Banners.Select((b, i) => (b, i)))
+    {
+        <div class="carousel-slide @(index == 0 ? "active" : "")">
+            <img src="~/uploads/banner/@banner.ImagePath" alt="@banner.Title">
+            <div class="carousel-caption center">
+                <h2>@banner.Title</h2>
+                <p>@banner.ShortDescription</p>
+            </div>
+        </div>
+    }
+
+    <!-- أزرار التنقل -->
+    <button class="carousel-btn prev">‹</button>
+    <button class="carousel-btn next">›</button>
+</section>
+
+<!-- قسم برامج الدبلوم -->
+<section class="services">
+    <div class="section-title">
+        <h2>برامج الدبلوم المتخصصة</h2>
+        <p>نقدم مجموعة من برامج الدبلوم المهنية المصممة لتلبية احتياجات سوق العمل المحلي والإقليمي</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <h3>دبلوم المحاسبة</h3>
+            <p>برنامج متكامل في المحاسبة المالية، المحاسبة الإدارية، التدقيق الضريبي، واستخدام أحدث برامج المحاسبة.</p>
+            <a asp-action="accounting_diploma" asp-controller="AcademicProg" class="service-link">استكشف البرنامج <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>دبلوم الإدارة</h3>
+            <p>برنامج شامل في الإدارة العامة، إدارة الموارد البشرية، الإدارة الاستراتيجية، ومهارات القيادة الفعالة.</p>
+            <a asp-action="management_diploma" asp-controller="AcademicProg" class="service-link">استكشف البرنامج <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3>دبلوم التسويق</h3>
+            <p>برنامج متخصص في التسويق الرقمي، إدارة المبيعات، بحوث السوق، واستراتيجيات التسويق الحديثة.</p>
+            <a asp-action="marketing_diploma" asp-controller="AcademicProg" class="service-link">استكشف البرنامج <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- قسم المميزات -->
+<section class="features">
+    <div class="section-title">
+        <h2>لماذا تختار برامجنا؟</h2>
+        <p>نتميز بتقديم برامج تعليمية وتدريبية تلبي أعلى المعايير الأكاديمية والمهنية</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="feature-content">
+                <h3>هيئة تدريس متميزة</h3>
+                <p>يدرس في المعهد نخبة من الأساتذة والأكاديميين والمتخصصين ذوي الخبرة الواسعة.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="feature-content">
+                <h3>شهادات معتمدة</h3>
+                <p>جميع برامجنا معتمدة محلياً وتؤهل الخريجين للانضمام إلى سوق العمل بثقة وكفاءة.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="feature-content">
+                <h3>تدريب عملي</h3>
+                <p>نركز على الجانب التطبيقي من خلال التدريب الميداني والمشاريع العملية في بيئات العمل الحقيقية.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- قسم الأخبار المحسن -->
+<section class="services">
+    <div class="section-title">
+        <h2>آخر الأخبار والفعاليات</h2>
+        <p>تابع أحدث أخبار المعهد وفعالياته القادمة</p>
+    </div>
+    <div class="news-grid">
+        @if (Model.NewsEvents != null && Model.NewsEvents.Any())
+        {
+            foreach (var news in Model.NewsEvents)
+            {
+                var imageUrl = !string.IsNullOrEmpty(news.ImagePath) ? news.ImagePath : "image/default.jpg";
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('@imageUrl');"></div>
+                    <div class="news-date">@news.PublishDate.ToString("dd MMMM yyyy")</div>
+                    <div class="news-content">
+                        <h3>@news.Title</h3>
+                        <p>
+                            @{
+                                var content = Html.Raw(news.FormattedContent ?? "");
+                                var textContent = System.Text.RegularExpressions.Regex.Replace(content.ToString(), "<.*?>", "");
+                            }
+                            @(textContent.Length > 100 ? textContent.Substring(0, 100) + "..." : textContent)
+                        </p>
+                        <a asp-action="newseventsdetals" asp-controller="NewsEvents" asp-route-id="@news.Id" class="read-more">
+                            اقرأ المزيد <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>لا توجد أخبار حالياً.</p>
+        }
+    </div>
+    <div style="margin:25px 150px; ">
+        <a asp-action="newsevents" asp-controller="NewsEvents" class="action-btn">
+            عرض الكل <i class="fas fa-arrow-left"></i>
+        </a>
+    </div>
+
+
+</section>
+
+<!-- قسم الفريق الإداري المحسن -->
+<section class="team-section">
+    <div class="section-title">
+        <h2>الفريق الإداري</h2>
+        <p>خبراء وأكاديميون يساهمون في تحقيق رؤية ورسالة المعهد</p>
+    </div>
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="member-image-container">
+                <img src="~/image/shadi.jpg" alt="د. أحمد السديري" class="member-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZThmMGZlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iIzJjNWE5MCI+ﺻﻮﺭﺓ ﺍﻟﻤﻌﻠﻢ</dGV4dD48L3N2Zz4='">
+                <div class="member-overlay">
+                    <div class="member-contact">
+                        <a href="mailto:example@example.com" class="contact-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="member-info">
+                <h3>د. أحمد السديري</h3>
+                <div class="member-position">مدير المعهد</div>
+                <p class="member-bio">دكتوراه في الإدارة الاستراتيجية، خبرة أكثر من 20 عاماً في مجال التدريب الإداري.</p>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <div class="member-image-container">
+                <img src="~/image/asaad.jpg" alt="د. محمد العتيبي" class="member-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZThmMGZlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgdGV4dC-9bmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iIzJjNWE5MCI+ﺻﻮﺭﺓ ﺍﻟﻤﻌﻠﻢ</dGV4dD48L3N2Zz4='">
+                <div class="member-overlay">
+                    <div class="member-contact">
+                        <a href="mailto:example@example.com" class="contact-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="member-info">
+                <h3>د. محمد العتيبي</h3>
+                <div class="member-position">نائب المدير للشؤون الأكاديمية</div>
+                <p class="member-bio">دكتوراه في المحاسبة، خبرة 15 عاماً في التدريس والبحث العلمي.</p>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <div class="member-image-container">
+                <img src="~/image/salah.jpg" alt="أ. فاطمة القحطاني" class="member-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaHeightPSIxMDAlIiBmaWxsPSIjZThmMGZlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iIzJjNWE5MCI+ﺻﻮﺭﺓ ﺍﻟﻤﻌﻠﻢ</dGV4dD48L3N2Zz4='">
+                <div class="member-overlay">
+                    <div class="member-contact">
+                        <a href="mailto:example@example.com" class="contact-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="member-info">
+                <h3>أ. فاطمة القحطاني</h3>
+                <div class="member-position">رئيسة قسم التسويق</div>
+                <p class="member-bio">ماجستير في التسويق الرقمي، خبرة 12 عاماً في مجال التسويق والإعلان.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الإحصائيات المحسن -->
+<section class="stats">
+    <div class="section-title center" >
+        <h2 style ="color:#ffff;">إنجازاتنا في أرقام</h2>
+        <p style="color:#ffff;">محطات فخر في رحلة تميزنا المستمرة</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <span class="counter" data-target="@Model.Statistics.TotalGraduates">0</span>
+            <p>خريج وخريجة</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <span class="counter" data-target="@Model.Statistics.TotalPrograms">0</span>
+            <p>برنامج تدريبي</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <span class="counter" data-target="@Model.Statistics.TotalPartnerships">0</span>
+            <p>شراكة استراتيجية</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-award"></i>
+            </div>
+            <span class="counter" data-target="@Model.Statistics.TotalAwards">0</span>
+            <p>جائزة تميز</p>
+        </div>
+    </div>
+</section>
+
+@section Scripts3 {
+    <script>
+        // تشغيل عدادات الأرقام عند ظهور القسم في الشاشة
+        document.addEventListener("DOMContentLoaded", function () {
+            const counters = document.querySelectorAll(".counter");
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute("data-target");
+                    const speed = 100;
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const increment = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCount, 25);
+                        } else {
+                            counter.innerText = target.toLocaleString();
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            // مراقبة ظهور القسم
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.querySelector(".stats-grid");
+            if (statsSection) observer.observe(statsSection);
+        });
+
+                const slides = document.querySelectorAll(".carousel-slide");
+        const nextBtn = document.querySelector(".next");
+        const prevBtn = document.querySelector(".prev");
+        let currentIndex = 0;
+        let interval;
+
+        function showSlide(index) {
+          slides.forEach(slide => slide.classList.remove("active"));
+          slides[index].classList.add("active");
+        }
+
+        function nextSlide() {
+          currentIndex = (currentIndex + 1) % slides.length;
+          showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+          currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+          showSlide(currentIndex);
+        }
+
+        nextBtn.addEventListener("click", () => {
+          nextSlide();
+          resetInterval();
+        });
+
+        prevBtn.addEventListener("click", () => {
+          prevSlide();
+          resetInterval();
+        });
+
+        // تشغيل تلقائي
+        function startAutoSlide() {
+          interval = setInterval(nextSlide, 5000);
+        }
+
+        function resetInterval() {
+          clearInterval(interval);
+          startAutoSlide();
+        }
+
+        startAutoSlide();
+
+
+
+    </script>
+}
